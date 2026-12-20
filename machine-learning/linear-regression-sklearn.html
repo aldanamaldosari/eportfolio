@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear Regression with Scikit-Learn — AlDana Al-Dosari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2220%22%20fill%3D%22%23101A45%22%2F%3E%3Cg%20transform%3D%22translate%2810.00%2C16.87%29%20scale%280.17391%29%22%20fill%3D%22%23E1CBD7%22%3E%3Cg%20transform%3D%22translate%280%2C381%29%20scale%280.1%2C-0.1%29%22%3E%3Cpath%20d%3D%22M2305%203800%20c-159%20-5%20-468%20-14%20-685%20-19%20-837%20-22%20-1142%20-137%20-1176%20-441%20-24%20-218%20246%20-663%20336%20-555%2010%2013%206%2022%20-28%2059%20-166%20180%20-73%20490%20187%20625%20192%2099%20503%20165%20961%20206%20231%2020%20583%2020%20528%200%20-120%20-44%20-259%20-136%20-318%20-210%20-16%20-20%20-136%20-248%20-268%20-508%20-358%20-705%20-1354%20-2525%20-1454%20-2657%20-77%20-102%20-193%20-189%20-287%20-216%20-86%20-25%20-101%20-32%20-101%20-49%200%20-65%20204%20-21%20338%2074%20270%20190%20394%20208%20637%2096%20683%20-317%201699%20-215%202380%20240%20611%20408%201090%201124%201216%201821%2027%20146%2033%20507%2011%20609%20-123%20557%20-463%20812%20-1214%20911%20-150%2020%20-639%2026%20-1063%2014z%20m980%20-145%20c690%20-113%201018%20-639%20875%20-1405%20-235%20-1264%20-1201%20-2132%20-2375%20-2133%20-351%20-1%20-533%2055%20-690%20212%20-166%20164%20-161%20185%20245%20966%20213%20410%20394%20765%20562%201106%20412%20835%20618%201152%20796%201222%20118%2047%20403%2062%20587%2032z%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+.lab-page{padding-top:40px}
+.lab-page section{margin-bottom:56px;scroll-margin-top:110px}
+.lab-page h2{font-weight:700;font-size:25px;letter-spacing:-.03em;color:var(--navy);
+  margin:0 0 14px;display:flex;align-items:center;gap:11px}
+.lab-page h2::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--mauve);flex:none}
+.lab-page p{margin:0 0 17px}
+.lab-page code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.86em;
+  background:var(--panel);padding:1px 6px;border-radius:5px;color:var(--navy)}
+.lab-page figure{margin:18px 0 22px;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:14px}
+.lab-page figure img{width:100%;height:auto;display:block;border-radius:8px}
+.lab-page figcaption{font-size:13.5px;color:var(--soft);margin-top:8px}
+.scroll{overflow-x:auto}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:6px 0 18px}
+.kpis div{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:14px 16px}
+.kpis strong{display:block;font-size:28px;line-height:1.1;color:var(--navy);letter-spacing:-.02em}
+.kpis span{font-size:13.5px;color:var(--soft);line-height:1.35;display:block;margin-top:4px}
+table.deg{border-collapse:collapse;font-size:14px;width:100%}
+table.deg th,table.deg td{padding:6px 9px;text-align:right;border-bottom:1px solid var(--rule)}
+table.deg th{font-weight:500;color:var(--soft);font-size:12.5px}
+table.deg td:first-child,table.deg th:first-child{text-align:left}
+table.deg tr.cur td{background:#F6E9F1;font-weight:700;color:var(--navy)}
+.finds{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.find{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:18px 20px}
+.find .k{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mauve);
+  font-weight:700;margin-bottom:6px}
+.find p{font-size:15.5px;line-height:1.6;margin:0}
+.nb-list{list-style:none;padding:0;margin:0 0 18px}
+.nb-list li{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;padding:12px 0;
+  border-bottom:1px solid var(--rule);font-size:16px}
+.nb-list .nb-name{flex:1;min-width:240px;color:var(--navy);font-weight:500}
+.nb-list a{font-size:14.5px;color:var(--slate);text-decoration:none;border-bottom:1px solid var(--blue)}
+.nb-list a:hover{color:var(--mauve);border-color:var(--mauve)}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="topbar">
+  <div class="bar">
+    <a class="sig" href="../index.html#home"><svg class="logo" viewBox="0 0 460 381" aria-hidden="true"><g transform="translate(0,381) scale(0.1,-0.1)"><path d="M2305 3800 c-159 -5 -468 -14 -685 -19 -837 -22 -1142 -137 -1176 -441 -24 -218 246 -663 336 -555 10 13 6 22 -28 59 -166 180 -73 490 187 625 192 99 503 165 961 206 231 20 583 20 528 0 -120 -44 -259 -136 -318 -210 -16 -20 -136 -248 -268 -508 -358 -705 -1354 -2525 -1454 -2657 -77 -102 -193 -189 -287 -216 -86 -25 -101 -32 -101 -49 0 -65 204 -21 338 74 270 190 394 208 637 96 683 -317 1699 -215 2380 240 611 408 1090 1124 1216 1821 27 146 33 507 11 609 -123 557 -463 812 -1214 911 -150 20 -639 26 -1063 14z m980 -145 c690 -113 1018 -639 875 -1405 -235 -1264 -1201 -2132 -2375 -2133 -351 -1 -533 55 -690 212 -166 164 -161 185 245 966 213 410 394 765 562 1106 412 835 618 1152 796 1222 118 47 403 62 587 32z"/></g></svg><span class="sig-text">AlDana Al-Dosari<span>MSc Artificial Intelligence</span></span></a>
+    <nav><a href="../index.html#home">Home</a><a href="../index.html#about">About me</a><a href="../module-03.html#artefacts" aria-current="true">Modules</a></nav>
+  </div>
+</div>
+
+<div class="shell">
+
+  <div class="block slate mhead">
+    <a class="back" href="../module-03.html#artefacts">← Machine Learning</a>
+    <span class="status done">Completed</span>
+    <h1>Linear Regression with Scikit-Learn</h1>
+    <p class="sub">Unit 4: the tutor's fuel-consumption demo run step by step, with two evaluation bugs
+      found and fixed. Then Tasks A and B: does a country's population say anything about its GDP per
+      capita? Not linearly.</p>
+  </div>
+
+    <div class="lab-page">
+    <div class="with-menu">
+    <nav class="sidemenu" aria-label="On this page">
+      <span class="m-head">On this page</span>
+      <ol>
+        <li><a href="#task"><span class="m-title">The task</span></a></li>
+        <li><a href="#demo"><span class="m-title">The demo, step by step</span></a></li>
+        <li><a href="#fixes"><span class="m-title">Two bugs in the evaluation</span></a></li>
+        <li><a href="#prep"><span class="m-title">Preparing the GDP data</span></a></li>
+        <li><a href="#task-a"><span class="m-title">Task A · Correlation</span></a></li>
+        <li><a href="#task-b"><span class="m-title">Task B · Regression</span></a></li>
+        <li><a href="#seminar"><span class="m-title">For the seminar</span></a></li>
+        <li><a href="#notebooks"><span class="m-title">The notebooks</span></a></li>
+        <li><a href="#outcomes"><span class="m-title">Learning outcomes</span></a></li>
+      </ol>
+    </nav>
+    <div class="menu-body">
+
+      <section id="task">
+        <h2>The task</h2>
+        <p class="lede">Run each step of the tutor's demo notebook on <code>FuelConsumption.csv</code> and review it
+          against last week's theory. Then use <code>Global_GDP.csv</code> and <code>Global_Population.csv</code> to
+          find each country's mean population and mean GDP per capita for 2001–2021, handle the missing values,
+          test the correlation (Task A), and fit a linear regression of GDP per capita on population (Task B).</p>
+        <div class="kpis">
+          <div><strong>0.78</strong><span>test R² of CO2 on engine size, after the fixes</span></div>
+          <div><strong>208</strong><span>countries kept, from 266 rows</span></div>
+          <div><strong>−0.07</strong><span>Pearson r, population vs GDP per capita (p = 0.34)</span></div>
+          <div><strong>0.0045</strong><span>R² of the Task B regression</span></div>
+        </div>
+      </section>
+
+      <section id="demo">
+        <h2>The demo, step by step</h2>
+        <p>The fuel data has 1,067 vehicles from model year 2014, with no missing values. Of the candidate predictors,
+          combined fuel consumption correlates most strongly with CO2 emissions (r = 0.89), followed by engine size
+          (0.87) and cylinders (0.85). Engine and cylinder count are also correlated with each other (0.93), the same
+          collinearity pattern as Auto-mpg in Unit 2.</p>
+        <figure><img src="figures/unit04/fuel_heatmap.png" alt="Correlation heat map of the numeric fuel consumption variables" width="1230" height="826" loading="lazy">
+          <figcaption>Correlation heat map. MODELYEAR is constant (2014) and has been left out.</figcaption></figure>
+        <p>The notebook asks which variable best explains CO2 linearly. Fuel consumption has the highest r, but its
+          scatter is really four separate straight lines, one per fuel type. Diesel releases more CO2 per litre, so it
+          sits above the petrol line. Ethanol (E85) burns more litres for the same CO2, so it sits well below. Within one
+          fuel type the fit is almost perfect. Pooling the fuel types lowers r, which is a reminder that a
+          correlation coefficient summarises the data it is given, including any hidden groups.</p>
+        <figure><img src="figures/unit04/fuel_by_type.png" alt="Scatter of combined fuel consumption against CO2 emissions, coloured by fuel type, showing separate straight lines" width="683" height="457" loading="lazy">
+          <figcaption>CO2 against combined fuel consumption, by fuel type.</figcaption></figure>
+        <p>The demo then fits CO2 on engine size using an 80/20 random split (848 training rows, 219 test rows,
+          seed 42). The fitted line is <strong>CO2 = 124.2 + 39.5 × engine size</strong>: each extra litre of engine adds
+          about 40 g/km. On the test set, MAE is 22.6 g/km and R² is 0.78.</p>
+        <figure><img src="figures/unit04/fuel_regression.png" alt="Training data with the fitted regression line of CO2 on engine size" width="632" height="482" loading="lazy">
+          <figcaption>Training data and the fitted line.</figcaption></figure>
+        <p>The last section fits a logistic (sigmoid) curve to China's GDP from 1960 to 2014. <code>china_gdp.csv</code>
+          was not among the unit files, so the notebook builds it from the China row of the course GDP file, which is
+          the same World Bank series. The fit gives β₁ = 690.3 and β₂ = 0.997 on normalised years, with R² = 0.97.
+          The fit is good inside the data, but a sigmoid assumes growth levels off, and the data shows no sign of
+          that yet. The model's long-run ceiling is an assumption built into the curve, not something the data shows.</p>
+        <figure><img src="figures/unit04/china_sigmoid.png" alt="China GDP 1960 to 2014, normalised, with a fitted sigmoid curve" width="762" height="499" loading="lazy">
+          <figcaption>China GDP 1960–2014 (normalised) with the fitted logistic curve.</figcaption></figure>
+      </section>
+
+      <section id="fixes">
+        <h2>Two bugs in the evaluation</h2>
+        <p>The evaluation cells run without errors, but their results are wrong:</p>
+        <div class="finds">
+          <div class="find"><span class="k">Wrong input</span>
+            <p><code>regr.predict(test_y)</code> feeds the CO2 answers (100–500 g/km) into the model as if they were engine
+              sizes. On this split, MAE becomes 9,911 and R² −27,087. The fix is <code>regr.predict(test_x)</code>.</p></div>
+          <div class="find"><span class="k">Arguments reversed</span>
+            <p><code>r2_score(test_y_, test_y)</code> has its arguments the wrong way round; scikit-learn expects
+              <code>(y_true, y_pred)</code>. With only this bug, R² shows 0.74 instead of 0.78. R² is not symmetric,
+              so the error is easy to miss.</p></div>
+          <div class="find"><span class="k">Also changed</span>
+            <p><code>df.corr()</code> fails in pandas 2 because of the text columns, so it needs <code>numeric_only=True</code>.
+              A fixed random seed makes the split, and every number on this page, reproducible.</p></div>
+        </div>
+      </section>
+
+      <section id="prep">
+        <h2>Preparing the GDP data</h2>
+        <p>The data needed more preparation than the task suggests. Each issue below was found by inspecting the
+          files before computing anything:</p>
+        <div class="find scroll">
+          <table class="deg">
+            <thead><tr><th>Issue</th><th>What I did</th></tr></thead>
+            <tbody>
+              <tr><td>The GDP file is total GDP, not per capita</td><td>GDP ÷ population for each country and year, then the mean</td></tr>
+              <tr><td>The GDP file stops at 2020</td><td>Mean GDP per capita covers 2001–2020; mean population covers 2001–2021</td></tr>
+              <tr><td>49 aggregate rows (World, regions, income groups)</td><td>Removed by code, leaving 217 countries and territories</td></tr>
+              <tr><td>Population gaps marked <code>..</code>, plus 5 footer rows</td><td>Read <code>..</code> as missing; dropped rows with no country code</td></tr>
+              <tr><td>Aruba listed twice, with slightly different figures</td><td>Averaged the two rows into one</td></tr>
+              <tr><td>5 territories with no GDP for any year</td><td>Dropped (North Korea, Gibraltar, French Polynesia, British Virgin Islands, St. Martin)</td></tr>
+              <tr><td>4 countries missing more than half the years</td><td>Dropped (South Sudan, Somalia, Sint Maarten, Channel Islands)</td></tr>
+              <tr><td>Gaps inside the remaining series (24 countries)</td><td>Interpolated linearly within each country's own series</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>That leaves <strong>208 countries</strong>. Both variables are heavily right-skewed: population has a skewness
+          of 8.8, with China and India at 1.35 and 1.24 billion, and GDP per capita has 2.8, with Monaco at US$154,500
+          against a median of US$5,400.</p>
+      </section>
+
+      <section id="task-a">
+        <h2>Task A · No linear correlation, a weak negative trend</h2>
+        <figure><img src="figures/unit04/gdp_pop_scatter.png" alt="Two scatter plots of mean population against mean GDP per capita, on linear and on log axes" width="1560" height="600" loading="lazy">
+          <figcaption>Mean population against mean GDP per capita for 208 countries, on linear axes (left) and log axes (right).</figcaption></figure>
+        <p><strong>Pearson r = −0.067 (p = 0.34)</strong>: there is no linear correlation, and removing China and India
+          barely changes it (−0.055). On linear axes the plot is a dense cluster of small countries, with China and India far
+          to the right and wealthy microstates at the top.</p>
+        <p>On log axes a weak negative trend appears: <strong>Spearman ρ = −0.27</strong> and r = −0.30 on logs,
+          both significant. Smaller countries tend to have a higher GDP per capita, mostly because wealthy small states
+          and financial centres are at that end. Pearson r captures only straight-line relationships and is pulled
+          around by the extremes, so it understates a relationship that is monotonic but not linear. Even so, the
+          relationship is weak: population tells you very little about how rich a country is per person.</p>
+      </section>
+
+      <section id="task-b">
+        <h2>Task B · The regression line is almost flat</h2>
+        <div class="find scroll" style="margin-bottom:18px">
+          <table class="deg">
+            <thead><tr><th>Model: GDP per capita ~ population</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Slope</td><td>−11.7 US$ per million people</td></tr>
+              <tr><td>Intercept</td><td>US$15,922</td></tr>
+              <tr class="cur"><td>R²</td><td>0.0045</td></tr>
+              <tr><td>Slope p-value</td><td>0.34</td></tr>
+              <tr><td>RMSE</td><td>US$22,933</td></tr>
+              <tr><td>Log-log model, for comparison</td><td>slope −0.19, R² = 0.087</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure><img src="figures/unit04/gdp_pop_regression.png" alt="Regression line over the scatter of population and GDP per capita, and a residual plot" width="1560" height="600" loading="lazy">
+          <figcaption>The fitted line (left) and residuals against predicted values (right).</figcaption></figure>
+        <p>Population explains less than half of one percent of the variation in GDP per capita, and the slope is not
+          significantly different from zero. In practice the model predicts close to the overall mean (about US$15,500)
+          for every country. Monaco's actual value is US$138,000 above its prediction. The residuals fan out and are
+          skewed, which breaks the constant-variance assumption behind linear regression. A log-log model does better
+          (R² = 0.087, about 35% lower GDP per capita for each tenfold increase in population), but it still leaves
+          over 90% of the variation unexplained.</p>
+      </section>
+
+      <section id="seminar">
+        <h2>For the seminar</h2>
+        <div class="finds">
+          <div class="find"><span class="k">Agreed result</span>
+            <p>No linear relationship between mean population and mean GDP per capita (r = −0.07, R² = 0.0045). There is a weak
+              negative monotonic trend (ρ = −0.27) driven by wealthy small states.</p></div>
+          <div class="find"><span class="k">Decisions to compare</span>
+            <p>Did others remove the aggregates, compute per capita from total GDP, and use 2001–2020 for GDP?
+              Each choice changes r. Leaving <em>World</em> in alone adds a point at 7.8 billion people.</p></div>
+          <div class="find"><span class="k">On the demo</span>
+            <p>Check whether others' results came from the original evaluation cells. On this split, those give a
+              negative R² (bug 1 alone) or 0.74 instead of 0.78 (bug 2 alone).</p></div>
+        </div>
+      </section>
+
+      <section id="notebooks">
+        <h2>The notebooks</h2>
+        <p>Both notebooks are saved with their outputs. In the demo notebook the original code is kept, and every
+          change is marked <code># FIX</code>.</p>
+        <ul class="nb-list">
+          <li><span class="nb-name">Demo · Correlation and regression on fuel consumption</span>
+            <a href="notebooks/Unit04_Demo_Fuel_Consumption.ipynb" download>Download</a>
+            <a href="https://colab.research.google.com/github/aldanamaldosari/eportfolio/blob/main/machine-learning/notebooks/Unit04_Demo_Fuel_Consumption.ipynb" target="_blank" rel="noopener">Open in Colab ↗</a></li>
+          <li><span class="nb-name">Tasks A and B · Population and GDP per capita</span>
+            <a href="notebooks/Unit04_Tasks_A_B_Population_GDP.ipynb" download>Download</a>
+            <a href="https://colab.research.google.com/github/aldanamaldosari/eportfolio/blob/main/machine-learning/notebooks/Unit04_Tasks_A_B_Population_GDP.ipynb" target="_blank" rel="noopener">Open in Colab ↗</a></li>
+          <li><span class="nb-name">FuelConsumption.csv · china_gdp.csv</span>
+            <a href="notebooks/FuelConsumption.csv" download>Fuel data</a>
+            <a href="notebooks/china_gdp.csv" download>China GDP</a></li>
+          <li><span class="nb-name">Global_GDP.csv · Global_Population.csv</span>
+            <a href="notebooks/Global_GDP.csv" download>GDP</a>
+            <a href="notebooks/Global_Population.csv" download>Population</a></li>
+          <li><span class="nb-name">country_means_2001_2021.csv · the 208 prepared countries</span>
+            <a href="notebooks/country_means_2001_2021.csv" download>Download</a></li>
+        </ul>
+      </section>
+
+      <section id="outcomes">
+        <h2>Learning outcomes</h2>
+        <p><strong>Applicability and challenges of different datasets.</strong>
+          The GDP task was mostly a data problem. The file held total rather than per-capita GDP, ended a year short,
+          mixed 49 aggregates in with countries, listed Aruba twice, and marked gaps two different ways. Each issue
+          would have changed the correlation if it had gone unnoticed.</p>
+        <p><strong>Legal, social, ethical and professional issues.</strong>
+          Both demo bugs run without errors and print plausible-looking numbers. A professional cannot assume that
+          code which runs is code that is right. Results need checking against what the method should produce,
+          and the fixes should be documented, as the <code># FIX</code> notes in the notebook do.</p>
+        <p><strong>Working as a development team.</strong>
+          The task invites a team solution. The decisions listed under "For the seminar" are where individual
+          solutions are likely to differ, so they are the points for the team to agree before reporting one
+          result.</p>
+      </section>
+    </div>
+    </div>
+  </div>
+  <div class="pager"><a href="../module-03.html#artefacts">← Machine Learning</a><a href="../index.html#modules">All modules →</a></div>
+</div>
+
+<div class="shell">
+  <div class="colophon">
+    <div class="row">
+      <a href="mailto:daldosarii@gmail.com" aria-label="Email AlDana" title="daldosarii@gmail.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 7l9 6.5L21 7"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/aldanamaldosari/" target="_blank" rel="noopener"
+         aria-label="LinkedIn profile" title="linkedin.com/in/aldanamaldosari">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7.5 10.5v6.2M7.5 7.6v.1M11.6 16.7v-6.2M11.6 13.2c0-1.6.9-2.6 2.3-2.6s2.4.9 2.4 2.7v3.4"/></svg>
+      </a>
+      <span aria-label="CV — to add" title="CV — to add">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.8h7.5L19 8.3v12.9H6z"/><path d="M13.3 3v5.5H19M9 12.5h6M9 16h4.5"/></svg>
+      </span>
+    </div>
+    <p class="set">
+      MSc Artificial Intelligence, University of Essex.<br>
+      Last revised December 2026.
+    </p>
+    <p class="copy">© 2026 AlDana Al-Dosari. All rights reserved.</p>
+  </div>
+</div>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

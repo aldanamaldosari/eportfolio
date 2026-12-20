@@ -97,14 +97,14 @@ table.deg tr.cur td{background:#F6E9F1;font-weight:700;color:var(--navy)}
           <div><strong>1.11</strong><span>skew of horsepower, the highest</span></div>
           <div><strong>−0.83</strong><span>correlation of weight with mpg</span></div>
         </div>
-        <p class="small">Data: the public UCI Auto-mpg dataset (398 cars), with <code>origin</code> stored as text (usa / europe / japan).
+        <p class="small">Data: the course file <code>auto-mpg.csv</code> (398 cars). It codes <code>origin</code> as 1, 2, 3 and marks missing horsepower with <code>?</code>.
           The work was done in Python with pandas, seaborn and SciPy.</p>
       </section>
 
       <section id="missing">
         <h2>1 · Only horsepower is incomplete</h2>
         <p><code>df.isnull().sum()</code> finds 6 missing horsepower values. Every other column is
-          complete. In the original UCI file these gaps are written as <code>?</code>, so the CSV is read with
+          complete. In the course file these gaps are written as <code>?</code>, so the CSV is read with
           <code>na_values='?'</code>. Without that, the whole column loads as text and the gaps are not counted.</p>
         <p>Horsepower depends heavily on engine size, so each gap is filled with the <strong>median
           horsepower of cars with the same number of cylinders</strong>. I chose this over dropping the rows or
@@ -178,7 +178,8 @@ table.deg tr.cur td{background:#F6E9F1;font-weight:700;color:var(--navy)}
 
       <section id="encode">
         <h2>5 · Origin as 1, 2, 3, with a caveat</h2>
-        <p><code>df['origin'].map({'usa': 1, 'europe': 2, 'japan': 3})</code> replaces the text labels, so origin
+        <p>The course file already stores origin as a code. The notebook turns the codes into labels for the plots,
+          then <code>df['origin'].map({'usa': 1, 'europe': 2, 'japan': 3})</code> replaces the labels with numbers again, so origin
           can join the correlation matrix (r = +0.56 with mpg). The numbers are labels, not quantities: Japan is
           not "three times" America. Tree-based models can handle this label encoding, but for linear regression or
           k-NN, one-hot encoding (<code>pd.get_dummies</code>) is safer because it implies no order.</p>
