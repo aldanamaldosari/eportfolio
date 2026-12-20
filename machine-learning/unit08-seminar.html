@@ -16,6 +16,11 @@
   margin:0 0 14px;display:flex;align-items:center;gap:11px}
 .lab-page h2::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--mauve);flex:none}
 .lab-page p{margin:0 0 17px}
+.lab-page h3{font-size:18px;color:var(--navy);margin:26px 0 10px;letter-spacing:-.01em}
+.lab-page figure{margin:18px 0 22px;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:14px}
+.lab-page figure img{width:100%;max-width:720px;height:auto;display:block;border-radius:8px;margin:0 auto}
+.lab-page figcaption{font-size:13.5px;color:var(--soft);margin-top:8px}
+.lab-page code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:var(--panel);padding:1px 6px;border-radius:5px;color:var(--navy)}
 .lab-page ul.plain{margin:0 0 17px;padding-left:20px}
 .lab-page ul.plain li{margin-bottom:6px}
 .small{font-size:14.5px;color:var(--soft)}
@@ -42,10 +47,10 @@ table.deg tr.cur td{background:#F6E9F1;font-weight:700;color:var(--navy)}
 
   <div class="block slate mhead">
     <a class="back" href="../module-03.html#artefacts">← Machine Learning</a>
-    <span class="status now">In progress</span>
+    <span class="status done">Completed</span>
     <h1>Unit 8 Seminar Preparation: Deep vs Conventional Models, Explainability and Recommenders</h1>
     <p class="sub">Appraising a CNN-versus-classical-ML comparison, reflecting on explainability and trust,
-      and building a matrix-factorisation recommender on MovieLens 100K.</p>
+      and building and explaining a matrix-factorisation recommender on MovieLens 100K.</p>
   </div>
 
   <div class="lab-page">
@@ -162,9 +167,85 @@ table.deg tr.cur td{background:#F6E9F1;font-weight:700;color:var(--navy)}
 
       <section id="task3">
         <h2>Task 3 · Hands-on recommender system</h2>
-        <p class="small">In progress: a matrix-factorisation recommender (with bias terms) on MovieLens 100K. It covers
-          a time-aware split, global-mean and bias baselines, MF trained with SGD, RMSE/MAE and Precision/Recall/NDCG@K
-          evaluation, and SHAP explanations through a surrogate model. Results will be added here.</p>
+        <p>I ran the course notebook (Theobald) end to end on MovieLens 100K: 100,000 ratings by 943 users on 1,682
+          movies, a matrix 93.7% empty, with ratings skewed towards 4. The course cells are unchanged. I added four
+          extension cells: a training curve, the SHAP follow-up questions, an interpretable surrogate, and diagnostics.
+          <a href="notebooks/Unit08_Recommender_MF_SHAP.ipynb">Executed notebook (.ipynb)</a>.</p>
+        <p class="small">Data note: the run environment could not reach grouplens.org, so the official files were
+          used from a public copy whose counts and first rows match the official release. The data is not
+          redistributed here, in line with the GroupLens licence.</p>
+
+        <h3>Results</h3>
+        <p>The split is time-aware: the oldest 80% of ratings for training, then 10% validation and 10% test, so the
+          model never learns from the future.</p>
+        <div class="scroll">
+          <table class="deg">
+            <thead><tr><th>Model</th><th>Val RMSE</th><th>Test RMSE</th><th>Test MAE</th></tr></thead>
+            <tbody>
+              <tr><td>Global mean</td><td>1.098</td><td>1.140</td><td>0.969</td></tr>
+              <tr><td>Bias baseline (μ + b<sub>u</sub> + b<sub>i</sub>)</td><td><strong>1.019</strong></td><td>1.045</td><td>0.848</td></tr>
+              <tr><td>MF, 30 epochs (course setting)</td><td>1.043</td><td>1.040</td><td>0.836</td></tr>
+              <tr class="cur"><td>MF, early-stopped at epoch 5</td><td>1.030</td><td>1.037</td><td>0.835</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure><img src="figures/unit08/mf_training_curve.png" alt="Training RMSE falls from 0.96 to 0.55 over 30 epochs while validation RMSE bottoms at epoch 5 and then rises" loading="lazy">
+          <figcaption>Training error keeps falling, but validation error is lowest at epoch 5 and rises after: the model overfits.</figcaption></figure>
+        <p><strong>Is there overfitting?</strong> Yes. Training RMSE falls from 0.96 to 0.55, but validation RMSE is
+          lowest at epoch 5 (1.030) and ends at 1.043. Early stopping, the fix the course notes suggest, helps only
+          slightly. The more important finding is that <strong>the bias baseline beats matrix factorisation on
+          validation</strong> (1.019 against 1.030), and MF wins on test by only 0.005 RMSE. This is the Task 1 lesson in
+          practice: the more complex model's advantage is small and has to be measured against a good baseline.</p>
+        <p><strong>Why are errors so high?</strong> 86% of test ratings come from users with <em>no</em> training ratings
+          at all (97 of the 166 test users are new). For them MF can only fall back on the movie's bias. The course's
+          "cold users" slice (1–10 ratings, RMSE 1.24 against 1.01 for users with 50 or more) leaves these users out
+          entirely, so the time-aware split turns the test set into mostly a cold-start test. That is realistic, but it
+          means the headline RMSE says more about new users than about MF.</p>
+        <p><strong>Ranking quality (K = 10, 153 users):</strong> precision 0.146, recall 0.052 and NDCG 0.306. The top ten
+          lists draw on only 14.8% of the catalogue, and the average recommended movie has 160 training ratings: a clear
+          lean towards popular titles.</p>
+
+        <h3>SHAP follow-up questions</h3>
+        <p>I used user 94, who has 82 training ratings. The course surrogate is a ridge regression on MF's own parts
+          (user bias, item bias and 32 latent interaction terms). Its fidelity RMSE is 0.003, which is near-perfect
+          only because an MF prediction <em>is</em> a sum of those parts, so the "explanation" is the model's own
+          arithmetic.</p>
+        <div class="scroll">
+          <table class="deg">
+            <thead><tr><th></th><th>Star Wars (1977) · known good</th><th>Bio-Dome (1996) · predicted low</th></tr></thead>
+            <tbody>
+              <tr><td>MF prediction / actual rating</td><td>4.07 / 5</td><td>1.74 / 2</td></tr>
+              <tr><td>Item bias contribution</td><td>+0.74</td><td>−1.67</td></tr>
+              <tr><td>User bias contribution</td><td>+0.42</td><td>+0.42</td></tr>
+              <tr><td>Share of |SHAP| from unnamed latent terms</td><td>54%</td><td>43%</td></tr>
+              <tr><td>Training ratings for the movie</td><td>473</td><td>28</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure><img src="figures/unit08/shap_mf_good.png" alt="SHAP contributions for user 94 and Star Wars: item bias and user bias positive, several latent terms negative" loading="lazy">
+          <figcaption>Course surrogate, Star Wars: the movie's and the user's biases push the rating up; unnamed latent terms pull it down.</figcaption></figure>
+        <figure><img src="figures/unit08/shap_mf_low.png" alt="SHAP contributions for user 94 and Bio-Dome: a large negative item bias dominates" loading="lazy">
+          <figcaption>Course surrogate, Bio-Dome: the movie's low item bias outweighs the user's generous rating habit.</figcaption></figure>
+        <p><strong>Does the explanation make sense?</strong> Partly. Both predictions are in the right direction, and
+          the bias parts make sense: Star Wars is rated highly by almost everyone, Bio-Dome is not, and user 94 rates
+          generously (average 4.3). But about half of each explanation is <code>latent_inter_6</code>,
+          <code>latent_inter_23</code> and so on. These terms are real, but they mean nothing to a user. "Factor 6 lowered
+          your Star Wars score by 0.28" is not something anyone can check or act on.</p>
+        <p><strong>Extension: an interpretable surrogate.</strong> I trained a gradient-boosted surrogate to imitate the
+          same MF predictions from recognisable features: user and movie average ratings, activity, popularity, release
+          year and genre affinity. It tells a readable story. Movie average rating dominates both cases (+0.63 for Star
+          Wars, −1.36 for Bio-Dome). But its fidelity is only R² = 0.56, so it predicts 2.58 for Bio-Dome where MF says
+          1.74. It also credits "genre affinity" positively for both films, mainly because user 94 rates every genre
+          above the global mean, not because they like comedies.</p>
+        <figure><img src="figures/unit08/shap_interp_low.png" alt="Interpretable surrogate SHAP for Bio-Dome: movie average rating strongly negative, genre affinity positive" loading="lazy">
+          <figcaption>Interpretable surrogate, Bio-Dome: readable, but only an approximation of what MF actually computed.</figcaption></figure>
+        <p><strong>What I take from this.</strong> There is a trade-off between <em>faithful</em> explanations, which
+          are exact but meaningless to a user, and <em>meaningful</em> ones, which are readable but approximate and
+          sensitive to how their features are designed. As a team member, I would report surrogate fidelity next to
+          every explanation, show users only explanations that are both faithful enough and understandable (for
+          example, "highly rated by people overall"), and treat latent factors as a debugging tool rather than
+          something to show users. The same evidence also argues for a cold-start strategy, such as popularity or
+          content-based fallback for new users, before any further tuning of MF.</p>
       </section>
 
       <section id="refs">
@@ -173,8 +254,15 @@ table.deg tr.cur td{background:#F6E9F1;font-weight:700;color:var(--navy)}
           <li>Dacrema, M.F., Cremonesi, P. and Jannach, D. (2019) 'Are we really making much progress? A worrying
             analysis of recent neural recommendation approaches', <i>Proceedings of the 13th ACM Conference on
             Recommender Systems</i>, pp. 101–109.</li>
+          <li>GroupLens (1998) <i>MovieLens 100K Dataset</i>. Available at:
+            <a href="https://grouplens.org/datasets/movielens/100k/" target="_blank" rel="noopener">https://grouplens.org/datasets/movielens/100k/</a>
+            (Accessed: 20 December 2026).</li>
           <li>Grinsztajn, L., Oyallon, E. and Varoquaux, G. (2022) 'Why do tree-based models still outperform deep
             learning on typical tabular data?', <i>Advances in Neural Information Processing Systems</i>, 35, pp. 507–520.</li>
+          <li>Harper, F.M. and Konstan, J.A. (2015) 'The MovieLens datasets: history and context', <i>ACM Transactions
+            on Interactive Intelligent Systems</i>, 5(4), article 19.</li>
+          <li>Koren, Y., Bell, R. and Volinsky, C. (2009) 'Matrix factorization techniques for recommender systems',
+            <i>Computer</i>, 42(8), pp. 30–37.</li>
           <li>Lundberg, S.M. and Lee, S.-I. (2017) 'A unified approach to interpreting model predictions',
             <i>Advances in Neural Information Processing Systems</i>, 30, pp. 4765–4774.</li>
           <li>Mienye, I.D. and Swart, T.G. (2024) 'A comprehensive review of deep learning: architectures, recent
@@ -193,6 +281,8 @@ table.deg tr.cur td{background:#F6E9F1;font-weight:700;color:var(--navy)}
             Data Mining</i>, pp. 1135–1144.</li>
           <li>Selvaraju, R.R. <i>et al.</i> (2017) 'Grad-CAM: visual explanations from deep networks via gradient-based
             localization', <i>Proceedings of the IEEE International Conference on Computer Vision</i>, pp. 618–626.</li>
+          <li>Theobald, O. (n.d.) <i>Machine Learning: Make Your Own Recommender System</i> [Jupyter notebook]. University
+            of Essex Online, Machine Learning module, Unit 8.</li>
           <li>Yu, X., Tang, L., Long, L. and Sina, M. (2024) 'Comparison of deep and conventional machine learning models
             for prediction of one supply chain management distribution cost', <i>Scientific Reports</i>, 14, 24195.
             doi:10.1038/s41598-024-75114-9.</li>
