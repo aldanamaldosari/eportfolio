@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-Means Clustering — AlDana Al-Dosari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2220%22%20fill%3D%22%23101A45%22%2F%3E%3Cg%20transform%3D%22translate%2810.00%2C16.87%29%20scale%280.17391%29%22%20fill%3D%22%23E1CBD7%22%3E%3Cg%20transform%3D%22translate%280%2C381%29%20scale%280.1%2C-0.1%29%22%3E%3Cpath%20d%3D%22M2305%203800%20c-159%20-5%20-468%20-14%20-685%20-19%20-837%20-22%20-1142%20-137%20-1176%20-441%20-24%20-218%20246%20-663%20336%20-555%2010%2013%206%2022%20-28%2059%20-166%20180%20-73%20490%20187%20625%20192%2099%20503%20165%20961%20206%20231%2020%20583%2020%20528%200%20-120%20-44%20-259%20-136%20-318%20-210%20-16%20-20%20-136%20-248%20-268%20-508%20-358%20-705%20-1354%20-2525%20-1454%20-2657%20-77%20-102%20-193%20-189%20-287%20-216%20-86%20-25%20-101%20-32%20-101%20-49%200%20-65%20204%20-21%20338%2074%20270%20190%20394%20208%20637%2096%20683%20-317%201699%20-215%202380%20240%20611%20408%201090%201124%201216%201821%2027%20146%2033%20507%2011%20609%20-123%20557%20-463%20812%20-1214%20911%20-150%2020%20-639%2026%20-1063%2014z%20m980%20-145%20c690%20-113%201018%20-639%20875%20-1405%20-235%20-1264%20-1201%20-2132%20-2375%20-2133%20-351%20-1%20-533%2055%20-690%20212%20-166%20164%20-161%20185%20245%20966%20213%20410%20394%20765%20562%201106%20412%20835%20618%201152%20796%201222%20118%2047%20403%2062%20587%2032z%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+.lab-page{padding-top:40px}
+.lab-page section{margin-bottom:56px;scroll-margin-top:110px}
+.lab-page h2{font-weight:700;font-size:25px;letter-spacing:-.03em;color:var(--navy);
+  margin:0 0 14px;display:flex;align-items:center;gap:11px}
+.lab-page h2::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--mauve);flex:none}
+.lab-page p{margin:0 0 17px}
+.lab-page code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.86em;
+  background:var(--panel);padding:1px 6px;border-radius:5px;color:var(--navy)}
+.lab-page figure{margin:18px 0 22px;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:14px}
+.lab-page figure img{width:100%;height:auto;display:block;border-radius:8px}
+.lab-page figcaption{font-size:13.5px;color:var(--soft);margin-top:8px}
+.scroll{overflow-x:auto}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:6px 0 18px}
+.kpis div{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:14px 16px}
+.kpis strong{display:block;font-size:28px;line-height:1.1;color:var(--navy);letter-spacing:-.02em}
+.kpis span{font-size:13.5px;color:var(--soft);line-height:1.35;display:block;margin-top:4px}
+table.deg{border-collapse:collapse;font-size:14px;width:100%}
+table.deg th,table.deg td{padding:6px 9px;text-align:right;border-bottom:1px solid var(--rule)}
+table.deg th{font-weight:500;color:var(--soft);font-size:12.5px}
+table.deg td:first-child,table.deg th:first-child{text-align:left}
+table.deg tr.cur td{background:#F6E9F1;font-weight:700;color:var(--navy)}
+.finds{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.find{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:18px 20px}
+.find .k{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mauve);
+  font-weight:700;margin-bottom:6px}
+.find p{font-size:15.5px;line-height:1.6;margin:0}
+.nb-list{list-style:none;padding:0;margin:0 0 18px}
+.nb-list li{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;padding:12px 0;
+  border-bottom:1px solid var(--rule);font-size:16px}
+.nb-list .nb-name{flex:1;min-width:240px;color:var(--navy);font-weight:500}
+.nb-list a{font-size:14.5px;color:var(--slate);text-decoration:none;border-bottom:1px solid var(--blue)}
+.nb-list a:hover{color:var(--mauve);border-color:var(--mauve)}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="topbar">
+  <div class="bar">
+    <a class="sig" href="../index.html#home"><svg class="logo" viewBox="0 0 460 381" aria-hidden="true"><g transform="translate(0,381) scale(0.1,-0.1)"><path d="M2305 3800 c-159 -5 -468 -14 -685 -19 -837 -22 -1142 -137 -1176 -441 -24 -218 246 -663 336 -555 10 13 6 22 -28 59 -166 180 -73 490 187 625 192 99 503 165 961 206 231 20 583 20 528 0 -120 -44 -259 -136 -318 -210 -16 -20 -136 -248 -268 -508 -358 -705 -1354 -2525 -1454 -2657 -77 -102 -193 -189 -287 -216 -86 -25 -101 -32 -101 -49 0 -65 204 -21 338 74 270 190 394 208 637 96 683 -317 1699 -215 2380 240 611 408 1090 1124 1216 1821 27 146 33 507 11 609 -123 557 -463 812 -1214 911 -150 20 -639 26 -1063 14z m980 -145 c690 -113 1018 -639 875 -1405 -235 -1264 -1201 -2132 -2375 -2133 -351 -1 -533 55 -690 212 -166 164 -161 185 245 966 213 410 394 765 562 1106 412 835 618 1152 796 1222 118 47 403 62 587 32z"/></g></svg><span class="sig-text">AlDana Al-Dosari<span>MSc Artificial Intelligence</span></span></a>
+    <nav><a href="../index.html#home">Home</a><a href="../index.html#about">About me</a><a href="../module-03.html#artefacts" aria-current="true">Modules</a></nav>
+  </div>
+</div>
+
+<div class="shell">
+
+  <div class="block slate mhead">
+    <a class="back" href="../module-03.html#artefacts">← Machine Learning</a>
+    <span class="status done">Completed</span>
+    <h1>K-Means Clustering</h1>
+    <p class="sub">Unit 6: the k-means demo reviewed, and all three tasks done. Iris and Wine are compared
+      with their true labels at K = 3, and WeatherAUS is clustered from K = 2 to 6. Includes the scaling bug
+      that changes Wine from 70% to 97% agreement.</p>
+  </div>
+
+    <div class="lab-page">
+    <div class="with-menu">
+    <nav class="sidemenu" aria-label="On this page">
+      <span class="m-head">On this page</span>
+      <ol>
+        <li><a href="#task"><span class="m-title">The task</span></a></li>
+        <li><a href="#demo"><span class="m-title">Reviewing the demo</span></a></li>
+        <li><a href="#iris"><span class="m-title">Task A · Iris</span></a></li>
+        <li><a href="#wine"><span class="m-title">Task B · Wine</span></a></li>
+        <li><a href="#weather"><span class="m-title">Task C · WeatherAUS</span></a></li>
+        <li><a href="#seminar"><span class="m-title">For the seminar</span></a></li>
+        <li><a href="#notebooks"><span class="m-title">The notebook</span></a></li>
+        <li><a href="#outcomes"><span class="m-title">Learning outcomes</span></a></li>
+      </ol>
+    </nav>
+    <div class="menu-body">
+
+      <section id="task">
+        <h2>The task</h2>
+        <p class="lede">Study and run the K-means demo notebook, then cluster at least one dataset. Iris and Wine
+          each use K = 3 compared with their known labels. WeatherAUS uses K = 2 to 6, shown in 2-D scatter
+          plots. I did all three.</p>
+        <div class="kpis">
+          <div><strong>89%</strong><span>Iris flowers matched to species at K = 3 (setosa: 100%)</span></div>
+          <div><strong>97%</strong><span>wines matched to cultivar, after standardising</span></div>
+          <div><strong>70%</strong><span>the same wines without scaling, as the demo fits</span></div>
+          <div><strong>0.24</strong><span>best WeatherAUS silhouette: no natural clusters</span></div>
+        </div>
+      </section>
+
+      <section id="demo">
+        <h2>Reviewing the demo</h2>
+        <p>The demo follows the standard k-means workflow. It drops the categorical <code>Address</code> column,
+          because Euclidean distance means nothing for categories. Then it standardises the features, fits
+          k-means++ with 12 restarts, reads each cluster's centroid with <code>groupby().mean()</code>, and chooses K with
+          the elbow (SSE) and silhouette methods. I followed the same steps for each task.</p>
+        <p>Two problems came up. The demo's data, <code>Cust_Segmentation.csv</code>, is read from the tutor's own
+          Windows path and is not among the unit files, so it can't be run as supplied. More importantly, it
+          standardises the data into <code>Clus_dataSet</code> and then fits on the <em>unscaled</em> <code>X</code>:</p>
+        <div class="find"><p><code>k_means.fit(X)</code> should be <code>k_means.fit(Clus_dataSet)</code>. As written,
+          the scaling step changes nothing, and the feature with the biggest numbers decides the clusters. On the Wine
+          data this one line is the difference between 70% and 97% agreement with the true labels.</p></div>
+      </section>
+
+      <section id="iris">
+        <h2>Task A · Iris: setosa is easy, the other two overlap</h2>
+        <p>Before clustering, I dropped the <code>species</code> column. It is text, and it is the answer we test against
+          afterwards. That leaves four measurements in centimetres. The silhouette score is highest at
+          <strong>K = 2</strong> (0.58), with 0.46 at K = 3. Left to the data alone, k-means sees two groups: setosa,
+          and everything else.</p>
+        <figure><img src="figures/unit06/iris_clusters.png" alt="Iris petal length against petal width, true species beside the k-means clusters" width="1210" height="462" loading="lazy">
+          <figcaption>Petal measurements: true species (left) and K = 3 clusters, each coloured by the species it matches best (right).</figcaption></figure>
+        <div class="find scroll" style="margin-bottom:18px">
+          <table class="deg">
+            <thead><tr><th>K = 3</th><th>Matched accuracy</th><th>Adjusted Rand index</th></tr></thead>
+            <tbody>
+              <tr><td>Standardised features</td><td>83.3%</td><td>0.62</td></tr>
+              <tr class="cur"><td>Raw centimetres</td><td>89.3%</td><td>0.73</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>All 50 setosa flowers form their own cluster. Every error is between versicolor and virginica: with raw
+          measurements, 2 versicolor and 14 virginica land in the wrong group. Here, unscaled works <em>better</em>.
+          Petal length has the widest range and is also the most informative feature, so letting it dominate helps.
+          Standardising gives sepal width equal weight, and sepal width separates the species poorly. Scaling is the
+          right default, but it is still a choice that changes the result.</p>
+        <p class="small">Data note: the course <code>iris.csv</code> is the original UCI file, including its two
+          known transcription errors in samples 35 and 38. They are left unchanged here.</p>
+      </section>
+
+      <section id="wine">
+        <h2>Task B · Wine: scaling decides the result</h2>
+        <p>I dropped the <code>Wine</code> label column before clustering. The other 13 chemical measurements are all numeric
+          but on very different scales: Proline runs from 278 to 1,680, while Hue stays around 1.</p>
+        <figure><img src="figures/unit06/wine_clusters.png" alt="Wines on the first two principal components: true cultivars, standardised k-means clusters and unscaled k-means clusters" width="1650" height="462" loading="lazy">
+          <figcaption>True cultivars (left), standardised k-means (middle) and unscaled k-means (right), each cluster coloured by the cultivar it matches best.</figcaption></figure>
+        <div class="find scroll" style="margin-bottom:18px">
+          <table class="deg">
+            <thead><tr><th>K = 3</th><th>Matched accuracy</th><th>Adjusted Rand index</th></tr></thead>
+            <tbody>
+              <tr class="cur"><td>Standardised</td><td>96.6% (172 of 178)</td><td>0.90</td></tr>
+              <tr><td>Unscaled, as the demo fits</td><td>70.2%</td><td>0.37</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Standardised, K = 3 almost exactly recovers the three cultivars, and the silhouette score also peaks at
+          K = 3 (0.29). All six misplaced wines are cultivar 2. The cluster centroids are easy to read: cultivar 1 is
+          high in alcohol and proline, cultivar 3 is low in flavanoids with deep colour, and cultivar 2 is lighter on
+          most measures. Unscaled, the clusters mostly split Proline into bands, and cultivars 2 and 3 end up mixed.</p>
+      </section>
+
+      <section id="weather">
+        <h2>Task C · WeatherAUS: k-means cuts a continuum</h2>
+        <p>I dropped <code>RainToday</code> and <code>RainTomorrow</code> (Yes/No categories), keeping
+          <code>RainTomorrow</code> aside to help interpret the clusters. I also dropped rows with any missing value.
+          Most of the gaps are in pressure (10%) and wind gusts (7%), and imputing them would invent readings for
+          stations that never record them. That leaves <strong>119,590 complete days</strong> (82%) and 12 standardised
+          features.</p>
+        <figure><img src="figures/unit06/weather_k2_6.png" alt="WeatherAUS clusters for K = 2 to 6, on the first two principal components and on afternoon temperature against humidity" width="2000" height="760" loading="lazy">
+          <figcaption>K = 2 to 6, plotted on the first two principal components (top; 40% and 21% of variance) and on 3 pm temperature against humidity (bottom). 6,000 random days are shown.</figcaption></figure>
+        <p>The silhouette score is low at every K (0.24, 0.23, 0.16, 0.17 and 0.17 for K = 2 to 6), and the elbow has no
+          clear bend. The scatter plots show why: the data is a single continuous cloud, and k-means draws straight
+          boundaries through it. There are no natural weather types to find.</p>
+        <div class="find scroll" style="margin-bottom:18px">
+          <table class="deg">
+            <thead><tr><th>K = 4 cluster</th><th>Max temp</th><th>Rainfall</th><th>Wind gust</th><th>Humidity 3pm</th><th>Pressure 3pm</th><th>Rain next day</th></tr></thead>
+            <tbody>
+              <tr class="cur"><td>Wet and windy</td><td>19.1 °C</td><td>7.2 mm</td><td>56 km/h</td><td>63%</td><td>1011</td><td>48%</td></tr>
+              <tr><td>Hot</td><td>32.8 °C</td><td>1.2 mm</td><td>44 km/h</td><td>38%</td><td>1010</td><td>16%</td></tr>
+              <tr><td>Mild</td><td>24.7 °C</td><td>1.0 mm</td><td>36 km/h</td><td>48%</td><td>1016</td><td>14%</td></tr>
+              <tr><td>Cool, high pressure</td><td>16.8 °C</td><td>1.4 mm</td><td>31 km/h</td><td>58%</td><td>1022</td><td>18%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The clusters can still be interpreted. <strong>K = 2</strong>, the best silhouette, splits warm, lower-pressure
+          days from cool, higher-pressure ones, which is roughly season and climate zone. Rain the next day is almost the
+          same in both groups (20% against 23%). So the strongest split in the data is not the one that matters for rain.
+          <strong>K = 4</strong> separates a wet, windy group that is followed by rain on 48% of days. The best K by the
+          silhouette is not the most useful K for a purpose like predicting rain.</p>
+      </section>
+
+      <section id="seminar">
+        <h2>For the seminar</h2>
+        <div class="finds">
+          <div class="find"><span class="k">Agreed results</span>
+            <p>Iris K = 3: setosa is perfect, with 83–89% overall depending on scaling. Wine K = 3: 97% standardised. WeatherAUS:
+              silhouette 0.16–0.24, so the clusters are regions of a continuum, not natural groups.</p></div>
+          <div class="find"><span class="k">Compare with the team</span>
+            <p>Did others scale before fitting? With the demo's code, scaling has no effect. The Wine results are the
+              quickest way to tell who fitted on scaled data.</p></div>
+          <div class="find"><span class="k">Choosing K</span>
+            <p>The silhouette score favours K = 2 for Iris, which has three species, and for WeatherAUS, where K = 4 is more
+              useful. The labels or the purpose should guide K, not one score alone.</p></div>
+        </div>
+      </section>
+
+      <section id="notebooks">
+        <h2>The notebook</h2>
+        <p>All three tasks are in one notebook, saved with its outputs. It reads the course data files from the same folder.</p>
+        <ul class="nb-list">
+          <li><span class="nb-name">Unit 6 · K-means on Iris, Wine and WeatherAUS</span>
+            <a href="notebooks/Unit06_KMeans_Iris_Wine_WeatherAUS.ipynb" download>Download</a>
+            <a href="https://colab.research.google.com/github/aldanamaldosari/eportfolio/blob/main/machine-learning/notebooks/Unit06_KMeans_Iris_Wine_WeatherAUS.ipynb" target="_blank" rel="noopener">Open in Colab ↗</a></li>
+          <li><span class="nb-name">iris.csv · wine.csv · weatherAUS.csv</span>
+            <a href="notebooks/iris.csv" download>Iris</a>
+            <a href="notebooks/wine.csv" download>Wine</a>
+            <a href="notebooks/weatherAUS.csv" download>WeatherAUS</a></li>
+        </ul>
+      </section>
+
+      <section id="outcomes">
+        <h2>Learning outcomes</h2>
+        <p><strong>Applicability and challenges of different datasets.</strong>
+          The same algorithm gave three different kinds of result. Iris has one clean group and two that overlap. Wine has
+          three real groups that show only once the features are on a common scale. WeatherAUS has no groups at all.
+          Whether k-means is appropriate depends on the data's structure, and the silhouette score and scatter plots are
+          how to check that before trusting the clusters.</p>
+        <p><strong>Legal, social, ethical and professional issues.</strong>
+          K-means always returns K clusters, even when the data has no groups. In a setting like the demo's customer
+          segmentation, that matters: labelling people as a "segment" and treating them differently is only fair if the
+          segments are real and the features chosen to define them are justified. A low silhouette score should be
+          reported, not hidden.</p>
+        <p><strong>Working as a development team.</strong>
+          The task asks teams to compare results. The scaling bug in the shared demo is the kind of thing a review
+          catches, and it would otherwise spread into every team member's work.</p>
+      </section>
+    </div>
+    </div>
+  </div>
+  <div class="pager"><a href="../module-03.html#artefacts">← Machine Learning</a><a href="../index.html#modules">All modules →</a></div>
+</div>
+
+<div class="shell">
+  <div class="colophon">
+    <div class="row">
+      <a href="mailto:daldosarii@gmail.com" aria-label="Email AlDana" title="daldosarii@gmail.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 7l9 6.5L21 7"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/aldanamaldosari/" target="_blank" rel="noopener"
+         aria-label="LinkedIn profile" title="linkedin.com/in/aldanamaldosari">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7.5 10.5v6.2M7.5 7.6v.1M11.6 16.7v-6.2M11.6 13.2c0-1.6.9-2.6 2.3-2.6s2.4.9 2.4 2.7v3.4"/></svg>
+      </a>
+      <span aria-label="CV — to add" title="CV — to add">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.8h7.5L19 8.3v12.9H6z"/><path d="M13.3 3v5.5H19M9 12.5h6M9 16h4.5"/></svg>
+      </span>
+    </div>
+    <p class="set">
+      MSc Artificial Intelligence, University of Essex.<br>
+      Last revised December 2026.
+    </p>
+    <p class="copy">© 2026 AlDana Al-Dosari. All rights reserved.</p>
+  </div>
+</div>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
