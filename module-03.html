@@ -183,7 +183,7 @@
       <span class="m-head">Unit · Progress</span>
       <ol>
         <li><a href="#act-cd1"><span class="m-unit">Units 1–3</span><span class="m-title">Collaborative Discussion 1</span><span class="status done">Completed</span></a></li>
-        <li><a href="#act-u2-seminar"><span class="m-unit">Unit 2</span><span class="m-title">Unit 2 Seminar Preparation</span><span class="status next">Upcoming</span></a></li>
+        <li><a href="#act-u2-seminar"><span class="m-unit">Unit 2</span><span class="m-title">Unit 2 Seminar Preparation</span><span class="status done">Completed</span></a></li>
         <li><a href="#act-regression"><span class="m-unit">Unit 3</span><span class="m-title">Correlation and Regression</span><span class="status done">Completed</span></a></li>
         <li><a href="#act-u4-seminar"><span class="m-unit">Unit 4</span><span class="m-title">Unit 4 Seminar Preparation</span><span class="status next">Upcoming</span></a></li>
         <li><a href="#act-wiki"><span class="m-unit">Unit 5</span><span class="m-title">Wiki Activity</span><span class="status next">Upcoming</span></a></li>
@@ -212,7 +212,12 @@
 
       <article class="entry reveal" data-i="1" id="act-u2-seminar">
         <div class="entry-head"><span class="call">Unit 2</span><h3>Unit 2 Seminar Preparation</h3></div>
-        <p class="meta"><span class="status next">Upcoming</span> Formative and e-Portfolio · due End of Unit 2</p>
+        <p class="meta"><span class="status done">Completed</span> Formative and e-Portfolio · due End of Unit 2</p>
+        <p>The EDA tutorial's steps repeated on the Auto-mpg dataset: six missing horsepower values
+          hidden as "?" and imputed by cylinder group, right skew in every variable (horsepower highest at 1.11),
+          a correlation heat map showing weight as the strongest predictor of mpg (r = −0.83) alongside heavy
+          collinearity, scatter plots by origin, and origin encoded as America 1, Europe 2, Japan 3.</p>
+        <a class="evidence" href="machine-learning/eda-auto-mpg.html">Open the artefact →</a>
       </article>
 
       <article class="entry reveal" data-i="2" id="act-regression">
@@ -340,12 +345,12 @@
           <tr>
             <td class="lo">Understand the applicability and challenges associated with different datasets for the use of machine learning algorithms.</td>
             <td class="how">Prepared the AB_NYC_2019 listings for modelling: separated genuine absence from missing data, removed only the eleven impossible $0 prices, and kept and flagged extreme values because they are precisely what the anomaly model must detect. A price skew of 19.1 forced log transforms and rank-based statistics, and comparing each listing against its own neighbourhood and room type showed a flat $1,000 cut-off would miss 704 of the 920 unusual listings, including every underpriced one.</td>
-            <td class="ev"><a class="chip" href="#group">Group project</a><a class="chip" href="#unit-6">Unit 6</a><a class="chip" href="#act-regression">Correlation and Regression</a></td>
+            <td class="ev"><a class="chip" href="#group">Group project</a><a class="chip" href="#unit-6">Unit 6</a><a class="chip" href="#act-regression">Correlation and Regression</a><a class="chip" href="#act-u2-seminar">Auto-mpg EDA</a></td>
           </tr>
           <tr>
             <td class="lo">Apply and critically appraise machine learning techniques to real-world problems, particularly where technical risk and uncertainty is involved.</td>
             <td class="how">A denoising autoencoder applied to real listings, with Neural Architecture Search tested against it, and the results appraised rather than accepted: the 46% overlap with the exploratory flags reported as agreement rather than accuracy, and the better NAS architecture discounted because its split and training procedure differ from the model it is measured against. The Unit 3 lab moves noise, outliers, sample size and polynomial degree to show what each does to r, the fitted line and the predictions.</td>
-            <td class="ev"><a class="chip" href="#unit-6">Unit 6</a><a class="chip" href="#group">Group project</a><a class="chip" href="#act-regression">Correlation and Regression</a></td>
+            <td class="ev"><a class="chip" href="#unit-6">Unit 6</a><a class="chip" href="#group">Group project</a><a class="chip" href="#act-regression">Correlation and Regression</a><a class="chip" href="#act-u2-seminar">Auto-mpg EDA</a></td>
           </tr>
           <tr>
             <td class="lo">Systematically develop and implement the skills required to be an effective member of a development team in a virtual professional environment, adopting real-life perspectives on team roles and organisation.</td>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exploratory Data Analysis: Auto-mpg — AlDana Al-Dosari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2220%22%20fill%3D%22%23101A45%22%2F%3E%3Cg%20transform%3D%22translate%2810.00%2C16.87%29%20scale%280.17391%29%22%20fill%3D%22%23E1CBD7%22%3E%3Cg%20transform%3D%22translate%280%2C381%29%20scale%280.1%2C-0.1%29%22%3E%3Cpath%20d%3D%22M2305%203800%20c-159%20-5%20-468%20-14%20-685%20-19%20-837%20-22%20-1142%20-137%20-1176%20-441%20-24%20-218%20246%20-663%20336%20-555%2010%2013%206%2022%20-28%2059%20-166%20180%20-73%20490%20187%20625%20192%2099%20503%20165%20961%20206%20231%2020%20583%2020%20528%200%20-120%20-44%20-259%20-136%20-318%20-210%20-16%20-20%20-136%20-248%20-268%20-508%20-358%20-705%20-1354%20-2525%20-1454%20-2657%20-77%20-102%20-193%20-189%20-287%20-216%20-86%20-25%20-101%20-32%20-101%20-49%200%20-65%20204%20-21%20338%2074%20270%20190%20394%20208%20637%2096%20683%20-317%201699%20-215%202380%20240%20611%20408%201090%201124%201216%201821%2027%20146%2033%20507%2011%20609%20-123%20557%20-463%20812%20-1214%20911%20-150%2020%20-639%2026%20-1063%2014z%20m980%20-145%20c690%20-113%201018%20-639%20875%20-1405%20-235%20-1264%20-1201%20-2132%20-2375%20-2133%20-351%20-1%20-533%2055%20-690%20212%20-166%20164%20-161%20185%20245%20966%20213%20410%20394%20765%20562%201106%20412%20835%20618%201152%20796%201222%20118%2047%20403%2062%20587%2032z%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+.lab-page{padding-top:40px}
+.lab-page section{margin-bottom:56px;scroll-margin-top:110px}
+.lab-page h2{font-weight:700;font-size:25px;letter-spacing:-.03em;color:var(--navy);
+  margin:0 0 14px;display:flex;align-items:center;gap:11px}
+.lab-page h2::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--mauve);flex:none}
+.lab-page p{margin:0 0 17px}
+.lab-page code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.86em;
+  background:var(--panel);padding:1px 6px;border-radius:5px;color:var(--navy)}
+.lab-page figure{margin:18px 0 22px;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:14px}
+.lab-page figure img{width:100%;height:auto;display:block;border-radius:8px}
+.lab-page figcaption{font-size:13.5px;color:var(--soft);margin-top:8px}
+.scroll{overflow-x:auto}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:6px 0 18px}
+.kpis div{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:14px 16px}
+.kpis strong{display:block;font-size:28px;line-height:1.1;color:var(--navy);letter-spacing:-.02em}
+.kpis span{font-size:13.5px;color:var(--soft);line-height:1.35;display:block;margin-top:4px}
+table.deg{border-collapse:collapse;font-size:14px;width:100%}
+table.deg th,table.deg td{padding:6px 9px;text-align:right;border-bottom:1px solid var(--rule)}
+table.deg th{font-weight:500;color:var(--soft);font-size:12.5px}
+table.deg td:first-child,table.deg th:first-child{text-align:left}
+table.deg tr.cur td{background:#F6E9F1;font-weight:700;color:var(--navy)}
+.finds{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.find{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:18px 20px}
+.find .k{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mauve);
+  font-weight:700;margin-bottom:6px}
+.find p{font-size:15.5px;line-height:1.6;margin:0}
+.nb-list{list-style:none;padding:0;margin:0 0 18px}
+.nb-list li{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;padding:12px 0;
+  border-bottom:1px solid var(--rule);font-size:16px}
+.nb-list .nb-name{flex:1;min-width:240px;color:var(--navy);font-weight:500}
+.nb-list a{font-size:14.5px;color:var(--slate);text-decoration:none;border-bottom:1px solid var(--blue)}
+.nb-list a:hover{color:var(--mauve);border-color:var(--mauve)}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="topbar">
+  <div class="bar">
+    <a class="sig" href="../index.html#home"><svg class="logo" viewBox="0 0 460 381" aria-hidden="true"><g transform="translate(0,381) scale(0.1,-0.1)"><path d="M2305 3800 c-159 -5 -468 -14 -685 -19 -837 -22 -1142 -137 -1176 -441 -24 -218 246 -663 336 -555 10 13 6 22 -28 59 -166 180 -73 490 187 625 192 99 503 165 961 206 231 20 583 20 528 0 -120 -44 -259 -136 -318 -210 -16 -20 -136 -248 -268 -508 -358 -705 -1354 -2525 -1454 -2657 -77 -102 -193 -189 -287 -216 -86 -25 -101 -32 -101 -49 0 -65 204 -21 338 74 270 190 394 208 637 96 683 -317 1699 -215 2380 240 611 408 1090 1124 1216 1821 27 146 33 507 11 609 -123 557 -463 812 -1214 911 -150 20 -639 26 -1063 14z m980 -145 c690 -113 1018 -639 875 -1405 -235 -1264 -1201 -2132 -2375 -2133 -351 -1 -533 55 -690 212 -166 164 -161 185 245 966 213 410 394 765 562 1106 412 835 618 1152 796 1222 118 47 403 62 587 32z"/></g></svg><span class="sig-text">AlDana Al-Dosari<span>MSc Artificial Intelligence</span></span></a>
+    <nav><a href="../index.html#home">Home</a><a href="../index.html#about">About me</a><a href="../module-03.html#artefacts" aria-current="true">Modules</a></nav>
+  </div>
+</div>
+
+<div class="shell">
+
+  <div class="block slate mhead">
+    <a class="back" href="../module-03.html#artefacts">← Machine Learning</a>
+    <span class="status done">Completed</span>
+    <h1>Exploratory Data Analysis: Auto-mpg</h1>
+    <p class="sub">Unit 2: the EDA tutorial's steps applied to the Auto-mpg dataset. The page covers
+      missing values, skewness and kurtosis, a correlation heat map, scatter plots and encoding
+      origin as a number, with the findings for the seminar.</p>
+  </div>
+
+    <div class="lab-page">
+    <div class="with-menu">
+    <nav class="sidemenu" aria-label="On this page">
+      <span class="m-head">On this page</span>
+      <ol>
+        <li><a href="#task"><span class="m-title">The task</span></a></li>
+        <li><a href="#missing"><span class="m-title">1 · Missing values</span></a></li>
+        <li><a href="#shape"><span class="m-title">2 · Skewness and kurtosis</span></a></li>
+        <li><a href="#corr"><span class="m-title">3 · Correlation heat map</span></a></li>
+        <li><a href="#scatter"><span class="m-title">4 · Scatter plots</span></a></li>
+        <li><a href="#encode"><span class="m-title">5 · Encoding origin</span></a></li>
+        <li><a href="#findings"><span class="m-title">Seminar findings</span></a></li>
+        <li><a href="#notebooks"><span class="m-title">The notebook</span></a></li>
+        <li><a href="#outcomes"><span class="m-title">Learning outcomes</span></a></li>
+        <li><a href="#reflection"><span class="m-title">Reflection</span></a></li>
+      </ol>
+    </nav>
+    <div class="menu-body">
+
+      <section id="task">
+        <h2>The task</h2>
+        <p class="lede">Work through the Unit 2 tutorial on exploratory data analysis, which uses the
+          house-prices train and test files. Then carry out a similar EDA on the Auto-mpg dataset:
+          identify missing values, estimate skewness and kurtosis, draw a correlation heat map,
+          plot scatter plots for different parameters, and replace the categorical values with
+          numbers (America 1, Europe 2, Japan 3).</p>
+        <div class="kpis">
+          <div><strong>398 × 9</strong><span>cars × attributes, model years 1970–82</span></div>
+          <div><strong>6</strong><span>missing horsepower values (1.5%)</span></div>
+          <div><strong>1.11</strong><span>skew of horsepower, the highest</span></div>
+          <div><strong>−0.83</strong><span>correlation of weight with mpg</span></div>
+        </div>
+        <p class="small">Data: the public UCI Auto-mpg dataset (398 cars), with <code>origin</code> stored as text (usa / europe / japan).
+          The work was done in Python with pandas, seaborn and SciPy.</p>
+      </section>
+
+      <section id="missing">
+        <h2>1 · Only horsepower is incomplete</h2>
+        <p><code>df.isnull().sum()</code> finds 6 missing horsepower values. Every other column is
+          complete. In the original UCI file these gaps are written as <code>?</code>, so the CSV is read with
+          <code>na_values='?'</code>. Without that, the whole column loads as text and the gaps are not counted.</p>
+        <p>Horsepower depends heavily on engine size, so each gap is filled with the <strong>median
+          horsepower of cars with the same number of cylinders</strong>. I chose this over dropping the rows or
+          using one overall mean, which would give a 4-cylinder Ford Pinto the fleet-average power.</p>
+        <div class="find scroll">
+          <table class="deg">
+            <thead><tr><th>Car with missing horsepower</th><th>Cylinders</th><th>Weight (lb)</th><th>Year</th><th>Origin</th></tr></thead>
+            <tbody>
+              <tr><td>ford pinto</td><td>4</td><td>2,046</td><td>1971</td><td>usa</td></tr>
+              <tr><td>ford maverick</td><td>6</td><td>2,875</td><td>1974</td><td>usa</td></tr>
+              <tr><td>renault lecar deluxe</td><td>4</td><td>1,835</td><td>1980</td><td>europe</td></tr>
+              <tr><td>ford mustang cobra</td><td>4</td><td>2,905</td><td>1980</td><td>usa</td></tr>
+              <tr><td>renault 18i</td><td>4</td><td>2,320</td><td>1981</td><td>europe</td></tr>
+              <tr><td>amc concord dl</td><td>4</td><td>3,035</td><td>1982</td><td>usa</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="shape">
+        <h2>2 · Every variable leans right; horsepower has the longest tail</h2>
+        <p>Horsepower is the most skewed (1.11). It is also the only variable with positive excess kurtosis
+          (0.75), because a small group of high-powered V8s stretches the tail. Displacement, weight and mpg
+          are moderately right-skewed but flatter than a normal curve. Cylinders (−1.38) and model year (−1.18)
+          are very flat because they take only a few discrete values, and cylinders is clearly multimodal at 4, 6 and 8.
+          Acceleration is the closest to normal.</p>
+        <div class="find scroll">
+          <table class="deg">
+            <thead><tr><th>Variable</th><th>Skewness</th><th>Kurtosis (excess)</th></tr></thead>
+            <tbody>
+              <tr class="cur"><td>horsepower</td><td>1.11</td><td>0.75</td></tr>
+              <tr><td>displacement</td><td>0.72</td><td>−0.75</td></tr>
+              <tr><td>weight</td><td>0.53</td><td>−0.79</td></tr>
+              <tr><td>cylinders</td><td>0.53</td><td>−1.38</td></tr>
+              <tr><td>mpg</td><td>0.46</td><td>−0.51</td></tr>
+              <tr><td>acceleration</td><td>0.28</td><td>0.42</td></tr>
+              <tr><td>model_year</td><td>0.01</td><td>−1.18</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure><img src="figures/eda-auto-mpg/distributions.png" alt="Histograms with density curves of mpg, displacement, horsepower, weight, acceleration and model year" width="1300" height="700" loading="lazy">
+          <figcaption>Distributions, with each variable's skewness and kurtosis in its title.</figcaption></figure>
+        <p>The tutorial log-transformed SalePrice, so I tried the same on the target. log(mpg) moves the skew
+          from 0.46 to −0.14, and the points sit closer to the line in the probability plot.</p>
+        <figure><img src="figures/eda-auto-mpg/mpg_probplot.png" alt="Normal probability plots of mpg and of log mpg" width="1100" height="400" loading="lazy">
+          <figcaption>Normal probability plots: mpg (left) and log(mpg) (right).</figcaption></figure>
+      </section>
+
+      <section id="corr">
+        <h2>3 · Four predictors, one signal</h2>
+        <p>mpg falls sharply as <strong>weight (−0.83)</strong>, displacement (−0.80), horsepower (−0.78) and
+          cylinders (−0.78) rise. It improves with model year (+0.58) and acceleration (+0.42). Those four engine
+          and size variables also correlate with <em>each other</em> at 0.84–0.95. They all describe a big car, so a
+          linear model using all four would suffer from multicollinearity. I would keep one or two of them, or combine them with PCA.</p>
+        <figure><img src="figures/eda-auto-mpg/heatmap.png" alt="Correlation heat map of the Auto-mpg variables" width="1100" height="900" loading="lazy">
+          <figcaption>Pearson correlation matrix of the numeric variables.</figcaption></figure>
+      </section>
+
+      <section id="scatter">
+        <h2>4 · The relationships curve, and newer cars go further</h2>
+        <p>Coloured by origin, the scatter plots show mpg dropping quickly and then levelling off as weight,
+          displacement and horsepower increase. A straight line would underfit, so a log or polynomial term is worth
+          testing. Average mpg climbs steadily across model years. American cars fill the heavy, powerful, thirsty
+          corner of each plot, while Japanese and European cars cluster at the light, efficient end.</p>
+        <figure><img src="figures/eda-auto-mpg/scatter.png" alt="Six scatter plots: mpg against weight, displacement, horsepower, acceleration and model year, and horsepower against weight, coloured by origin" width="1400" height="800" loading="lazy">
+          <figcaption>mpg against five parameters, and horsepower against weight, coloured by origin.</figcaption></figure>
+        <details class="peer-post"><summary>Pair plot of all continuous variables</summary>
+          <figure><img src="figures/eda-auto-mpg/pairplot.png" alt="Pair plot of mpg, displacement, horsepower, weight and acceleration coloured by origin" width="1350" height="1250" loading="lazy"></figure>
+        </details>
+      </section>
+
+      <section id="encode">
+        <h2>5 · Origin as 1, 2, 3, with a caveat</h2>
+        <p><code>df['origin'].map({'usa': 1, 'europe': 2, 'japan': 3})</code> replaces the text labels, so origin
+          can join the correlation matrix (r = +0.56 with mpg). The numbers are labels, not quantities: Japan is
+          not "three times" America. Tree-based models can handle this label encoding, but for linear regression or
+          k-NN, one-hot encoding (<code>pd.get_dummies</code>) is safer because it implies no order.</p>
+        <div class="find scroll">
+          <table class="deg">
+            <thead><tr><th>Origin (code)</th><th>Cars</th><th>Mean mpg</th><th>Mean horsepower</th><th>Mean weight (lb)</th></tr></thead>
+            <tbody>
+              <tr><td>America (1)</td><td>249</td><td>20.1</td><td>118.5</td><td>3,362</td></tr>
+              <tr><td>Europe (2)</td><td>70</td><td>27.9</td><td>80.5</td><td>2,423</td></tr>
+              <tr class="cur"><td>Japan (3)</td><td>79</td><td>30.5</td><td>79.8</td><td>2,221</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="findings">
+        <h2>Seminar findings</h2>
+        <div class="finds">
+          <div class="find"><span class="k">Missing values</span>
+            <p>Six horsepower values (1.5%) are missing, hidden as "?" in the raw file. I imputed them with the median for each cylinder group.</p></div>
+          <div class="find"><span class="k">Shape</span>
+            <p>All variables are right-skewed. Horsepower is the most skewed and has the heaviest tail. A log transform brings the skew of mpg close to zero.</p></div>
+          <div class="find"><span class="k">Correlation</span>
+            <p>Weight is the strongest single predictor (r = −0.83), but weight, displacement, horsepower and cylinders are near-duplicates (0.84–0.95).</p></div>
+          <div class="find"><span class="k">Encoding</span>
+            <p>The 1/2/3 codes work for correlation and trees, but they imply an order that doesn't exist. One-hot encoding is the safer choice for linear models.</p></div>
+        </div>
+      </section>
+
+      <section id="notebooks">
+        <h2>The notebook</h2>
+        <p>The notebook is saved with its outputs, so it can be read without running it.</p>
+        <ul class="nb-list">
+          <li><span class="nb-name">Unit 2 · EDA on Auto-mpg</span>
+            <a href="notebooks/Unit02_EDA_Auto-mpg.ipynb" download>Download</a>
+            <a href="https://colab.research.google.com/github/aldanamaldosari/eportfolio/blob/main/machine-learning/notebooks/Unit02_EDA_Auto-mpg.ipynb" target="_blank" rel="noopener">Open in Colab ↗</a></li>
+          <li><span class="nb-name">auto-mpg.csv · raw data</span>
+            <a href="notebooks/auto-mpg.csv" download>Download</a></li>
+          <li><span class="nb-name">auto-mpg_clean.csv · imputed, origin encoded</span>
+            <a href="notebooks/auto-mpg_clean.csv" download>Download</a></li>
+        </ul>
+      </section>
+
+      <section id="outcomes">
+        <h2>Learning outcomes</h2>
+        <p><strong>Applicability and challenges of different datasets.</strong>
+          The same EDA steps worked on a new dataset, but the details did not carry over. Auto-mpg disguises its
+          missing values as "?", has discrete variables that look skewed for a different reason, and has
+          predictors so closely correlated that they would destabilise a linear model.</p>
+        <p><strong>Applying and appraising techniques under uncertainty.</strong>
+          Each modelling choice here was tested rather than assumed: group-median imputation versus dropping rows,
+          a log transform for the skewed target, and label versus one-hot encoding for origin.</p>
+      </section>
+
+      <section id="reflection">
+        <h2>Reflection</h2>
+        <div class="finds">
+          <div class="find"><span class="k">What</span>
+            <p>I repeated the tutorial's EDA workflow on a second dataset. The steps transferred directly. The data problems were different ones.</p></div>
+          <div class="find"><span class="k">So what</span>
+            <p>EDA changed the modelling plan before any model existed. Collinearity, curved relationships and a skewed target all point to feature selection and transformation. A convenient numeric code can quietly add a false order to the data.</p></div>
+          <div class="find"><span class="k">Now what</span>
+            <p>I'm taking the same checklist into Group C's Airbnb data: look for disguised nulls, impute by group, test log transforms, and check correlation between predictors, not just with the target.</p></div>
+        </div>
+      </section>
+    </div>
+    </div>
+  </div>
+  <div class="pager"><a href="../module-03.html#artefacts">← Machine Learning</a><a href="../index.html#modules">All modules →</a></div>
+</div>
+
+<div class="shell">
+  <div class="colophon">
+    <div class="row">
+      <a href="mailto:daldosarii@gmail.com" aria-label="Email AlDana" title="daldosarii@gmail.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 7l9 6.5L21 7"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/aldanamaldosari/" target="_blank" rel="noopener"
+         aria-label="LinkedIn profile" title="linkedin.com/in/aldanamaldosari">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7.5 10.5v6.2M7.5 7.6v.1M11.6 16.7v-6.2M11.6 13.2c0-1.6.9-2.6 2.3-2.6s2.4.9 2.4 2.7v3.4"/></svg>
+      </a>
+      <span aria-label="CV — to add" title="CV — to add">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.8h7.5L19 8.3v12.9H6z"/><path d="M13.3 3v5.5H19M9 12.5h6M9 16h4.5"/></svg>
+      </span>
+    </div>
+    <p class="set">
+      MSc Artificial Intelligence, University of Essex.<br>
+      Last revised December 2026.
+    </p>
+    <p class="copy">© 2026 AlDana Al-Dosari. All rights reserved.</p>
+  </div>
+</div>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
