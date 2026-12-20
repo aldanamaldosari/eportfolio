@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaccard Coefficient Calculations — AlDana Al-Dosari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2220%22%20fill%3D%22%23101A45%22%2F%3E%3Cg%20transform%3D%22translate%2810.00%2C16.87%29%20scale%280.17391%29%22%20fill%3D%22%23E1CBD7%22%3E%3Cg%20transform%3D%22translate%280%2C381%29%20scale%280.1%2C-0.1%29%22%3E%3Cpath%20d%3D%22M2305%203800%20c-159%20-5%20-468%20-14%20-685%20-19%20-837%20-22%20-1142%20-137%20-1176%20-441%20-24%20-218%20246%20-663%20336%20-555%2010%2013%206%2022%20-28%2059%20-166%20180%20-73%20490%20187%20625%20192%2099%20503%20165%20961%20206%20231%2020%20583%2020%20528%200%20-120%20-44%20-259%20-136%20-318%20-210%20-16%20-20%20-136%20-248%20-268%20-508%20-358%20-705%20-1354%20-2525%20-1454%20-2657%20-77%20-102%20-193%20-189%20-287%20-216%20-86%20-25%20-101%20-32%20-101%20-49%200%20-65%20204%20-21%20338%2074%20270%20190%20394%20208%20637%2096%20683%20-317%201699%20-215%202380%20240%20611%20408%201090%201124%201216%201821%2027%20146%2033%20507%2011%20609%20-123%20557%20-463%20812%20-1214%20911%20-150%2020%20-639%2026%20-1063%2014z%20m980%20-145%20c690%20-113%201018%20-639%20875%20-1405%20-235%20-1264%20-1201%20-2132%20-2375%20-2133%20-351%20-1%20-533%2055%20-690%20212%20-166%20164%20-161%20185%20245%20966%20213%20410%20394%20765%20562%201106%20412%20835%20618%201152%20796%201222%20118%2047%20403%2062%20587%2032z%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+.lab-page{padding-top:40px}
+.lab-page section{margin-bottom:56px;scroll-margin-top:110px}
+.lab-page h2{font-weight:700;font-size:25px;letter-spacing:-.03em;color:var(--navy);
+  margin:0 0 14px;display:flex;align-items:center;gap:11px}
+.lab-page h2::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--mauve);flex:none}
+.lab-page p{margin:0 0 17px}
+.lab-page ul.plain{margin:0 0 17px;padding-left:20px}
+.lab-page ul.plain li{margin-bottom:6px}
+.formula{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:15px;background:var(--panel);
+  border:1px solid var(--rule);border-radius:12px;padding:12px 16px;margin:0 0 18px;color:var(--navy)}
+.scroll{overflow-x:auto;margin-bottom:18px}
+table.deg{border-collapse:collapse;font-size:14px;width:100%}
+table.deg th,table.deg td{padding:6px 9px;text-align:center;border-bottom:1px solid var(--rule)}
+table.deg th{font-weight:500;color:var(--soft);font-size:12.5px}
+table.deg td:first-child,table.deg th:first-child{text-align:left}
+table.deg tr.cur td{background:#F6E9F1;font-weight:700;color:var(--navy)}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="topbar">
+  <div class="bar">
+    <a class="sig" href="../index.html#home"><svg class="logo" viewBox="0 0 460 381" aria-hidden="true"><g transform="translate(0,381) scale(0.1,-0.1)"><path d="M2305 3800 c-159 -5 -468 -14 -685 -19 -837 -22 -1142 -137 -1176 -441 -24 -218 246 -663 336 -555 10 13 6 22 -28 59 -166 180 -73 490 187 625 192 99 503 165 961 206 231 20 583 20 528 0 -120 -44 -259 -136 -318 -210 -16 -20 -136 -248 -268 -508 -358 -705 -1354 -2525 -1454 -2657 -77 -102 -193 -189 -287 -216 -86 -25 -101 -32 -101 -49 0 -65 204 -21 338 74 270 190 394 208 637 96 683 -317 1699 -215 2380 240 611 408 1090 1124 1216 1821 27 146 33 507 11 609 -123 557 -463 812 -1214 911 -150 20 -639 26 -1063 14z m980 -145 c690 -113 1018 -639 875 -1405 -235 -1264 -1201 -2132 -2375 -2133 -351 -1 -533 55 -690 212 -166 164 -161 185 245 966 213 410 394 765 562 1106 412 835 618 1152 796 1222 118 47 403 62 587 32z"/></g></svg><span class="sig-text">AlDana Al-Dosari<span>MSc Artificial Intelligence</span></span></a>
+    <nav><a href="../index.html#home">Home</a><a href="../index.html#about">About me</a><a href="../module-03.html#artefacts" aria-current="true">Modules</a></nav>
+  </div>
+</div>
+
+<div class="shell">
+
+  <div class="block slate mhead">
+    <a class="back" href="../module-03.html#artefacts">← Machine Learning</a>
+    <span class="status done">Completed</span>
+    <h1>Jaccard Coefficient Calculations</h1>
+    <p class="sub">Unit 5: Jaccard dissimilarity between three patients' symptoms and test results,
+      and why the coding of each value decides the answer.</p>
+  </div>
+
+  <div class="lab-page">
+    <div class="with-menu">
+    <nav class="sidemenu" aria-label="On this page">
+      <span class="m-head">On this page</span>
+      <ol>
+        <li><a href="#data"><span class="m-title">Data and coding</span></a></li>
+        <li><a href="#method"><span class="m-title">Method</span></a></li>
+        <li><a href="#results"><span class="m-title">Results</span></a></li>
+        <li><a href="#sensitivity"><span class="m-title">Coding sensitivity</span></a></li>
+        <li><a href="#reflection"><span class="m-title">Reflection</span></a></li>
+        <li><a href="#refs"><span class="m-title">References</span></a></li>
+      </ol>
+    </nav>
+    <div class="menu-body">
+
+      <section id="data">
+        <h2>Data and coding</h2>
+        <p>The task gives pathological test results for three individuals:</p>
+        <div class="scroll">
+          <table class="deg">
+            <thead><tr><th>Name</th><th>Gender</th><th>Fever</th><th>Cough</th><th>Test-1</th><th>Test-2</th><th>Test-3</th><th>Test-4</th></tr></thead>
+            <tbody>
+              <tr><td>Jack</td><td>M</td><td>Y</td><td>N</td><td>P</td><td>N</td><td>N</td><td>A</td></tr>
+              <tr><td>Mary</td><td>F</td><td>Y</td><td>N</td><td>P</td><td>A</td><td>P</td><td>N</td></tr>
+              <tr><td>Jim</td><td>M</td><td>Y</td><td>P</td><td>N</td><td>N</td><td>N</td><td>A</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="plain">
+          <li><strong>Gender is excluded.</strong> It is a symmetric binary attribute (M and F carry equal
+            weight), so it does not belong in an asymmetric Jaccard measure.</li>
+          <li><strong>Y</strong> (yes) and <strong>P</strong> (positive) are coded 1; <strong>N</strong> (no or negative) is coded 0.</li>
+          <li><strong>A</strong> is not defined in the task. I read it as <em>absent</em> and code it 0, the usual
+            reading and the one used in the textbook version of this example (Han, Kamber and Pei, 2012).</li>
+        </ul>
+        <div class="scroll">
+          <table class="deg">
+            <thead><tr><th>Name</th><th>Fever</th><th>Cough</th><th>Test-1</th><th>Test-2</th><th>Test-3</th><th>Test-4</th></tr></thead>
+            <tbody>
+              <tr><td>Jack</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+              <tr><td>Mary</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+              <tr><td>Jim</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="method">
+        <h2>Method</h2>
+        <p>For two objects <i>i</i> and <i>j</i> described by asymmetric binary attributes, count:</p>
+        <ul class="plain">
+          <li><i>q</i>: attributes equal to 1 for both;</li>
+          <li><i>r</i>: attributes equal to 1 for <i>i</i> and 0 for <i>j</i>;</li>
+          <li><i>s</i>: attributes equal to 0 for <i>i</i> and 1 for <i>j</i>;</li>
+          <li><i>t</i>: attributes equal to 0 for both, which are ignored.</li>
+        </ul>
+        <div class="formula">d(i, j) = (r + s) / (q + r + s)</div>
+        <p>Negative matches (<i>t</i>) are dropped because two patients both testing negative says little about
+          whether they share a condition. Shared positives are what carry the information (Jaccard, 1912;
+          Han, Kamber and Pei, 2012).</p>
+      </section>
+
+      <section id="results">
+        <h2>Results</h2>
+        <div class="scroll">
+          <table class="deg">
+            <thead><tr><th>Pair</th><th>q</th><th>r</th><th>s</th><th>Jaccard distance</th></tr></thead>
+            <tbody>
+              <tr class="cur"><td>(Jack, Mary)</td><td>2 · Fever, Test-1</td><td>0</td><td>1 · Test-3</td><td>1/3 = 0.33</td></tr>
+              <tr><td>(Jack, Jim)</td><td>1 · Fever</td><td>1 · Test-1</td><td>1 · Cough</td><td>2/3 = 0.67</td></tr>
+              <tr><td>(Jim, Mary)</td><td>1 · Fever</td><td>1 · Cough</td><td>2 · Test-1, Test-3</td><td>3/4 = 0.75</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Jack and Mary are the most similar pair and so the most likely to share a condition. Jim and Mary are
+          the least similar.</p>
+      </section>
+
+      <section id="sensitivity">
+        <h2>Coding sensitivity</h2>
+        <p>If <strong>A</strong> instead means <em>abnormal</em> and is coded 1, the results change:</p>
+        <div class="scroll">
+          <table class="deg">
+            <thead><tr><th>Pair</th><th>A = 0 (absent)</th><th>A = 1 (abnormal)</th></tr></thead>
+            <tbody>
+              <tr><td>(Jack, Mary)</td><td>0.33</td><td>3/5 = 0.60</td></tr>
+              <tr class="cur"><td>(Jack, Jim)</td><td>0.67</td><td>2/4 = 0.50</td></tr>
+              <tr><td>(Jim, Mary)</td><td>0.75</td><td>5/6 = 0.83</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The closest pair flips from Jack and Mary to Jack and Jim. The arithmetic is the same; only the
+          meaning given to one undefined code has changed.</p>
+      </section>
+
+      <section id="reflection">
+        <h2>Reflection</h2>
+        <p>The calculation is simple, but the choices around it are not neutral. Deciding which attributes are
+          asymmetric, dropping gender, and choosing how to code an undefined value each change who looks similar
+          to whom. In medical data, similarity scores like these can feed clustering, case retrieval or triage,
+          so an undocumented coding decision could put a patient in the wrong group. Good professional practice
+          is to record every coding assumption with the result, test how sensitive the conclusions are to those
+          assumptions, and check unclear codes with the data owner rather than guessing.</p>
+        <p>This links directly to the Wiki Activity: K-means will always produce clusters, and a distance
+          measure will always produce numbers. Neither guarantees the result means anything without
+          scrutiny of the data behind it.</p>
+      </section>
+
+      <section id="refs">
+        <h2>References</h2>
+        <ul class="refs">
+          <li>Han, J., Kamber, M. and Pei, J. (2012) <i>Data Mining: Concepts and Techniques</i>. 3rd edn.
+            Waltham, MA: Morgan Kaufmann.</li>
+          <li>Jaccard, P. (1912) 'The distribution of the flora in the alpine zone', <i>New Phytologist</i>,
+            11(2), pp. 37–50.</li>
+        </ul>
+      </section>
+    </div>
+    </div>
+  </div>
+  <div class="pager"><a href="../module-03.html#artefacts">← Machine Learning</a><a href="../index.html#modules">All modules →</a></div>
+</div>
+
+<div class="shell">
+  <div class="colophon">
+    <div class="row">
+      <a href="mailto:daldosarii@gmail.com" aria-label="Email AlDana" title="daldosarii@gmail.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 7l9 6.5L21 7"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/aldanamaldosari/" target="_blank" rel="noopener"
+         aria-label="LinkedIn profile" title="linkedin.com/in/aldanamaldosari">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7.5 10.5v6.2M7.5 7.6v.1M11.6 16.7v-6.2M11.6 13.2c0-1.6.9-2.6 2.3-2.6s2.4.9 2.4 2.7v3.4"/></svg>
+      </a>
+      <span aria-label="CV — to add" title="CV — to add">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.8h7.5L19 8.3v12.9H6z"/><path d="M13.3 3v5.5H19M9 12.5h6M9 16h4.5"/></svg>
+      </span>
+    </div>
+    <p class="set">
+      MSc Artificial Intelligence, University of Essex.<br>
+      Last revised December 2026.
+    </p>
+    <p class="copy">© 2026 AlDana Al-Dosari. All rights reserved.</p>
+  </div>
+</div>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
