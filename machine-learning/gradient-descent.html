@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gradient Cost Function — AlDana Al-Dosari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2220%22%20fill%3D%22%23101A45%22%2F%3E%3Cg%20transform%3D%22translate%2810.00%2C16.87%29%20scale%280.17391%29%22%20fill%3D%22%23E1CBD7%22%3E%3Cg%20transform%3D%22translate%280%2C381%29%20scale%280.1%2C-0.1%29%22%3E%3Cpath%20d%3D%22M2305%203800%20c-159%20-5%20-468%20-14%20-685%20-19%20-837%20-22%20-1142%20-137%20-1176%20-441%20-24%20-218%20246%20-663%20336%20-555%2010%2013%206%2022%20-28%2059%20-166%20180%20-73%20490%20187%20625%20192%2099%20503%20165%20961%20206%20231%2020%20583%2020%20528%200%20-120%20-44%20-259%20-136%20-318%20-210%20-16%20-20%20-136%20-248%20-268%20-508%20-358%20-705%20-1354%20-2525%20-1454%20-2657%20-77%20-102%20-193%20-189%20-287%20-216%20-86%20-25%20-101%20-32%20-101%20-49%200%20-65%20204%20-21%20338%2074%20270%20190%20394%20208%20637%2096%20683%20-317%201699%20-215%202380%20240%20611%20408%201090%201124%201216%201821%2027%20146%2033%20507%2011%20609%20-123%20557%20-463%20812%20-1214%20911%20-150%2020%20-639%2026%20-1063%2014z%20m980%20-145%20c690%20-113%201018%20-639%20875%20-1405%20-235%20-1264%20-1201%20-2132%20-2375%20-2133%20-351%20-1%20-533%2055%20-690%20212%20-166%20164%20-161%20185%20245%20966%20213%20410%20394%20765%20562%201106%20412%20835%20618%201152%20796%201222%20118%2047%20403%2062%20587%2032z%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+.lab-page{padding-top:40px}
+.lab-page section{margin-bottom:56px;scroll-margin-top:110px}
+.lab-page h2{font-weight:700;font-size:25px;letter-spacing:-.03em;color:var(--navy);
+  margin:0 0 14px;display:flex;align-items:center;gap:11px}
+.lab-page h2::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--mauve);flex:none}
+.lab-page p{margin:0 0 17px}
+.lab-page code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.86em;
+  background:var(--panel);padding:1px 6px;border-radius:5px;color:var(--navy)}
+.lab-page figure{margin:18px 0 22px;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:14px}
+.lab-page figure img{width:100%;height:auto;display:block;border-radius:8px}
+.lab-page figcaption{font-size:13.5px;color:var(--soft);margin-top:8px}
+.scroll{overflow-x:auto}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:6px 0 18px}
+.kpis div{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:14px 16px}
+.kpis strong{display:block;font-size:28px;line-height:1.1;color:var(--navy);letter-spacing:-.02em}
+.kpis span{font-size:13.5px;color:var(--soft);line-height:1.35;display:block;margin-top:4px}
+table.deg{border-collapse:collapse;font-size:14px;width:100%}
+table.deg th,table.deg td{padding:6px 9px;text-align:right;border-bottom:1px solid var(--rule)}
+table.deg th{font-weight:500;color:var(--soft);font-size:12.5px}
+table.deg td:first-child,table.deg th:first-child{text-align:left}
+table.deg tr.cur td{background:#F6E9F1;font-weight:700;color:var(--navy)}
+.finds{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.find{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:18px 20px}
+.find .k{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mauve);
+  font-weight:700;margin-bottom:6px}
+.find p{font-size:15.5px;line-height:1.6;margin:0}
+.nb-list{list-style:none;padding:0;margin:0 0 18px}
+.nb-list li{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;padding:12px 0;
+  border-bottom:1px solid var(--rule);font-size:16px}
+.nb-list .nb-name{flex:1;min-width:240px;color:var(--navy);font-weight:500}
+.nb-list a{font-size:14.5px;color:var(--slate);text-decoration:none;border-bottom:1px solid var(--blue)}
+.nb-list a:hover{color:var(--mauve);border-color:var(--mauve)}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="topbar">
+  <div class="bar">
+    <a class="sig" href="../index.html#home"><svg class="logo" viewBox="0 0 460 381" aria-hidden="true"><g transform="translate(0,381) scale(0.1,-0.1)"><path d="M2305 3800 c-159 -5 -468 -14 -685 -19 -837 -22 -1142 -137 -1176 -441 -24 -218 246 -663 336 -555 10 13 6 22 -28 59 -166 180 -73 490 187 625 192 99 503 165 961 206 231 20 583 20 528 0 -120 -44 -259 -136 -318 -210 -16 -20 -136 -248 -268 -508 -358 -705 -1354 -2525 -1454 -2657 -77 -102 -193 -189 -287 -216 -86 -25 -101 -32 -101 -49 0 -65 204 -21 338 74 270 190 394 208 637 96 683 -317 1699 -215 2380 240 611 408 1090 1124 1216 1821 27 146 33 507 11 609 -123 557 -463 812 -1214 911 -150 20 -639 26 -1063 14z m980 -145 c690 -113 1018 -639 875 -1405 -235 -1264 -1201 -2132 -2375 -2133 -351 -1 -533 55 -690 212 -166 164 -161 185 245 966 213 410 394 765 562 1106 412 835 618 1152 796 1222 118 47 403 62 587 32z"/></g></svg><span class="sig-text">AlDana Al-Dosari<span>MSc Artificial Intelligence</span></span></a>
+    <nav><a href="../index.html#home">Home</a><a href="../index.html#about">About me</a><a href="../module-03.html#artefacts" aria-current="true">Modules</a></nav>
+  </div>
+</div>
+
+<div class="shell">
+
+  <div class="block slate mhead">
+    <a class="back" href="../module-03.html#artefacts">← Machine Learning</a>
+    <span class="status done">Completed</span>
+    <h1>Gradient Cost Function</h1>
+    <p class="sub">Unit 8: Mayo's (2017) explanation of gradient descent, then the course tutorial run across a grid of
+      learning rates and iteration counts to see how fast the cost falls, where it stops falling, and why the
+      data itself sets the limit.</p>
+  </div>
+
+  <div class="lab-page">
+    <div class="with-menu">
+    <nav class="sidemenu" aria-label="On this page">
+      <span class="m-head">On this page</span>
+      <ol>
+        <li><a href="#task"><span class="m-title">The task</span></a></li>
+        <li><a href="#reading"><span class="m-title">The reading</span></a></li>
+        <li><a href="#grid"><span class="m-title">1 · Rates and iterations</span></a></li>
+        <li><a href="#cliff"><span class="m-title">2 · The cliff at 0.0845</span></a></li>
+        <li><a href="#scale"><span class="m-title">3 · The data sets the rate</span></a></li>
+        <li><a href="#seminar"><span class="m-title">For the seminar</span></a></li>
+        <li><a href="#notebooks"><span class="m-title">The notebook</span></a></li>
+        <li><a href="#outcomes"><span class="m-title">Learning outcomes</span></a></li>
+      </ol>
+    </nav>
+    <div class="menu-body">
+
+      <section id="task">
+        <h2>The task</h2>
+        <p class="lede">Read Mayo (2017), then run the tutorial <code>gradient_descent_cost_function.ipynb</code>,
+          change the number of iterations and the learning rate, and observe how the cost decreases. The tutorial
+          fits a straight line to five points, x = 1 to 5 and y = 5, 7, 9, 11, 13, by gradient descent on the mean
+          squared error. The points lie exactly on y = 2x + 3, so the target is m = 2, b = 3 and a cost of 0.</p>
+        <div class="kpis">
+          <div><strong>0.0041</strong><span>cost after the default 100 iterations at learning rate 0.08</span></div>
+          <div><strong>0.0845</strong><span>learning rate above which the cost grows instead of falling</span></div>
+          <div><strong>245</strong><span>fewest iterations to a cost below 10⁻⁶ (rate 0.082, just under the limit)</span></div>
+          <div><strong>42</strong><span>iterations for the same result once x is standardised</span></div>
+        </div>
+      </section>
+
+      <section id="reading">
+        <h2>The reading</h2>
+        <p>Mayo (2017) explains how a neural network updates its weights. A cost function measures the error for a
+          given set of weights, and gradient descent moves the weights downhill, using the sign of the slope to choose
+          the direction, until the slope is zero at the minimum. The learning rate is the size of each step: it decides
+          how many steps are needed and how directly the minimum is reached, but the article leaves open how to choose it.
+          It also warns that on a complex, non-convex cost surface the search can settle in a local minimum, which is why
+          stochastic and mini-batch gradient descent add noise to the updates. Backpropagation then passes the error back
+          through the layers so each weight receives its share.</p>
+        <p>The tutorial is the simplest case of this idea: two weights (m and b) and a convex, bowl-shaped cost with one
+          global minimum. That makes it a clean place to see the learning-rate trade-off on its own, without local minima
+          getting in the way.</p>
+      </section>
+
+      <section id="grid">
+        <h2>1 · Learning rate and iterations</h2>
+        <p>As supplied, 100 iterations at a learning rate of 0.08 reach m ≈ 2.04, b ≈ 2.85 with a cost of 0.0041:
+          close, but not yet there. I then ran every combination of eight learning rates and four iteration counts.</p>
+        <div class="find scroll" style="margin-bottom:18px">
+          <table class="deg">
+            <thead><tr><th>Learning rate</th><th>10 it.</th><th>100 it.</th><th>1,000 it.</th><th>10,000 it.</th></tr></thead>
+            <tbody>
+              <tr><td>0.001</td><td>58.2</td><td>1.65</td><td>0.478</td><td>0.0011</td></tr>
+              <tr><td>0.01</td><td>1.57</td><td>0.480</td><td>0.0011</td><td>≈ 0</td></tr>
+              <tr><td>0.05</td><td>0.691</td><td>0.032</td><td>≈ 0</td><td>≈ 0</td></tr>
+              <tr class="cur"><td>0.08 (default)</td><td>12.0</td><td>0.0041</td><td>≈ 0</td><td>≈ 0</td></tr>
+              <tr><td>0.084</td><td>70.9</td><td>7.45</td><td>1.3 × 10⁻⁹</td><td>≈ 0</td></tr>
+              <tr><td>0.085</td><td>108</td><td>809</td><td>4.6 × 10¹¹</td><td>10⁹⁹</td></tr>
+              <tr><td>0.09</td><td>790</td><td>2.6 × 10¹²</td><td>10¹⁰⁷</td><td>overflow</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>More iterations always help while the rate is below 0.085, but how much depends on the rate: at 0.001, even
+          1,000 iterations leave a cost of 0.48. From 0.085 upwards, every step overshoots further than the last, the
+          cost grows without limit, and more iterations only make it worse. This is the notebook's warning about big steps
+          missing the minimum, in its most extreme form.</p>
+        <figure><img src="figures/unit08/gd_cost_curves.png" alt="Cost against iteration on a log scale for six learning rates. 0.08 falls fastest; 0.001 and 0.01 drop quickly then flatten; 0.084 falls slowly; 0.085 rises steadily" width="1275" height="690" loading="lazy">
+          <figcaption>Small rates fall fast at first and then flatten into a long, slow tail. 0.084 converges, slowly; 0.085 diverges.</figcaption></figure>
+      </section>
+
+      <section id="cliff">
+        <h2>2 · Fastest just below a cliff</h2>
+        <p>The notebook's goal is minimum cost with minimum iterations, so I counted how many iterations each rate needs
+          to bring the cost below 10⁻⁶. The count falls steadily as the rate rises, from about 10,200 at 0.002 to
+          <strong>245 at 0.082</strong>, and then jumps to 734 at 0.084, just before the run diverges altogether.</p>
+        <figure><img src="figures/unit08/gd_iterations_needed.png" alt="Iterations needed against learning rate on a log scale: a smooth fall from 10,000 to about 245 at 0.082, a jump to 734 at 0.084, and a shaded region beyond 0.0845 marked diverges" width="1275" height="630" loading="lazy">
+          <figcaption>The best learning rate sits just under the point where training fails.</figcaption></figure>
+        <p>The limit can be calculated rather than found by trial. For a quadratic cost, gradient descent is stable only
+          while the learning rate is below 2 / λ<sub>max</sub>, the largest eigenvalue of the cost's second-derivative
+          (Hessian) matrix (Goodfellow, Bengio and Courville, 2016). Here the eigenvalues are 23.66 and 0.34, so the limit is
+          2 / 23.66 = <strong>0.0845</strong>, exactly where the runs started to diverge.</p>
+        <p>The two eigenvalues differ 70-fold, so the cost surface is a long, narrow valley rather than a round bowl. The
+          steep direction caps the learning rate, and at that capped rate the shallow direction is crossed very slowly.
+          That is the slow tail in the first chart: the slope is found quickly, and the intercept then creeps towards 3.</p>
+        <figure><img src="figures/unit08/gd_paths.png" alt="Two contour plots of the cost over slope and intercept. At learning rate 0.01 the path runs to the valley floor and creeps along it; at 0.08 it zig-zags across the valley in wide steps towards the minimum at (2, 3)" width="1500" height="645" loading="lazy">
+          <figcaption>Left: small steps reach the valley floor, then crawl. Right: large steps zig-zag across the valley but arrive sooner. The star marks m = 2, b = 3.</figcaption></figure>
+      </section>
+
+      <section id="scale">
+        <h2>3 · The dataset sets the learning rate</h2>
+        <p>The Hessian depends only on x, so the safe learning rate is a property of the data, not of the code. I repeated
+          the run with x in larger units and with x standardised to mean 0 and standard deviation 1.</p>
+        <div class="find scroll" style="margin-bottom:18px">
+          <table class="deg">
+            <thead><tr><th>x values</th><th>Max stable rate</th><th>Valley stretch</th><th>Cost after 100 it. at 0.08</th><th>Iterations at 90% of its limit</th></tr></thead>
+            <tbody>
+              <tr class="cur"><td>As given (1–5)</td><td>0.0845</td><td>70×</td><td>0.0041</td><td>264</td></tr>
+              <tr><td>× 10 (10–50)</td><td>0.00091</td><td>6,060×</td><td>overflow</td><td>≈ 24,100</td></tr>
+              <tr><td>× 100 (100–500)</td><td>0.0000091</td><td>605,000×</td><td>overflow</td><td>&gt; 100,000</td></tr>
+              <tr><td>Standardised</td><td>1.0</td><td>1×</td><td>≈ 0</td><td>42</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The same five points measured in units ten times larger make the default rate of 0.08 explode, and even a rate
+          tuned to the new limit needs about 24,000 iterations. Standardising x makes the valley round, so a single learning
+          rate suits both directions, and the cost falls below 10⁻⁶ in 42 iterations. This is why features are scaled before
+          any gradient-based training.</p>
+      </section>
+
+      <section id="seminar">
+        <h2>For the seminar</h2>
+        <div class="finds">
+          <div class="find"><span class="k">Trade-off</span><p>Too small a rate wastes iterations; too large a rate
+            diverges. The best rate is just below the limit, not at it: 0.082 needed 245 iterations, 0.084 needed 734.</p></div>
+          <div class="find"><span class="k">A hard limit</span><p>Divergence is not gradual. At 0.084 the run converges;
+            at 0.085 the cost passes 10¹¹ by iteration 1,000. The edge is 2 / λ<sub>max</sub> = 0.0845.</p></div>
+          <div class="find"><span class="k">Data shape</span><p>The limit comes from x alone. Rescaling the input moved it
+            10,000-fold; standardising it cut the iterations from 264 to 42.</p></div>
+          <div class="find"><span class="k">Reading the output</span><p>The notebook prints the cost from <em>before</em>
+            each update, so the last printed cost always lags one step behind the final m and b.</p></div>
+        </div>
+        <p style="margin-top:18px">This problem is convex, with one minimum, so the local-minimum risk Mayo describes never
+          appears here. It matters for neural networks, whose non-convex cost surfaces are where stochastic and mini-batch
+          gradient descent earn their extra noise.</p>
+      </section>
+
+      <section id="notebooks">
+        <h2>The notebook</h2>
+        <p>The course cells are kept in order, with my notes in italics, followed by a "My experiments" section that
+          produces every table and figure on this page. It is saved with its outputs. The cost-function diagram embedded
+          in the course version is not included.</p>
+        <ul class="nb-list">
+          <li><span class="nb-name">Unit 8 · Ex4 · Gradient descent cost function</span>
+            <a href="notebooks/Unit08_Ex4_gradient_descent_cost_function.ipynb" download>Download</a>
+            <a href="https://colab.research.google.com/github/aldanamaldosari/eportfolio/blob/main/machine-learning/notebooks/Unit08_Ex4_gradient_descent_cost_function.ipynb" target="_blank" rel="noopener">Open in Colab ↗</a></li>
+        </ul>
+      </section>
+
+      <section id="outcomes">
+        <h2>Learning outcomes</h2>
+        <p><strong>Applicability and challenges of different datasets.</strong>
+          The same algorithm, with the same settings, converged in 251 iterations on one version of the data and overflowed
+          on another that differed only in units. The learning rate that works is set by the spread and scale of the input
+          features, so a value copied from a tutorial is only safe for the data it was tuned on. Scaling the features first
+          removes most of this sensitivity, and checking the cost curve, not just the final number, shows whether a run is
+          converging, crawling or diverging.</p>
+        <ul class="refs" style="margin-top:28px">
+          <li>Goodfellow, I., Bengio, Y. and Courville, A. (2016) <i>Deep learning</i>. Cambridge, MA: MIT Press.</li>
+          <li>Mayo, M. (2017) 'Neural network foundations, explained: updating weights with gradient descent &amp;
+            backpropagation', <i>KDnuggets</i>, 25 October. Available at:
+            https://www.kdnuggets.com/2017/10/neural-network-foundations-explained-gradient-descent.html
+            (Accessed: 20 December 2026).</li>
+        </ul>
+      </section>
+    </div>
+    </div>
+  </div>
+  <div class="pager"><a href="../module-03.html#artefacts">← Machine Learning</a><a href="../index.html#modules">All modules →</a></div>
+</div>
+
+<div class="shell">
+  <div class="colophon">
+    <div class="row">
+      <a href="mailto:daldosarii@gmail.com" aria-label="Email AlDana" title="daldosarii@gmail.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 7l9 6.5L21 7"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/aldanamaldosari/" target="_blank" rel="noopener"
+         aria-label="LinkedIn profile" title="linkedin.com/in/aldanamaldosari">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7.5 10.5v6.2M7.5 7.6v.1M11.6 16.7v-6.2M11.6 13.2c0-1.6.9-2.6 2.3-2.6s2.4.9 2.4 2.7v3.4"/></svg>
+      </a>
+      <span aria-label="CV — to add" title="CV — to add">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.8h7.5L19 8.3v12.9H6z"/><path d="M13.3 3v5.5H19M9 12.5h6M9 16h4.5"/></svg>
+      </span>
+    </div>
+    <p class="set">
+      MSc Artificial Intelligence, University of Essex.<br>
+      Last revised December 2026.
+    </p>
+    <p class="copy">© 2026 AlDana Al-Dosari. All rights reserved.</p>
+  </div>
+</div>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
