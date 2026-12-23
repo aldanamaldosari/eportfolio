@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collaborative Discussion 2 — Machine Learning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2220%22%20fill%3D%22%23101A45%22%2F%3E%3Cg%20transform%3D%22translate%2810.00%2C16.87%29%20scale%280.17391%29%22%20fill%3D%22%23E1CBD7%22%3E%3Cg%20transform%3D%22translate%280%2C381%29%20scale%280.1%2C-0.1%29%22%3E%3Cpath%20d%3D%22M2305%203800%20c-159%20-5%20-468%20-14%20-685%20-19%20-837%20-22%20-1142%20-137%20-1176%20-441%20-24%20-218%20246%20-663%20336%20-555%2010%2013%206%2022%20-28%2059%20-166%20180%20-73%20490%20187%20625%20192%2099%20503%20165%20961%20206%20231%2020%20583%2020%20528%200%20-120%20-44%20-259%20-136%20-318%20-210%20-16%20-20%20-136%20-248%20-268%20-508%20-358%20-705%20-1354%20-2525%20-1454%20-2657%20-77%20-102%20-193%20-189%20-287%20-216%20-86%20-25%20-101%20-32%20-101%20-49%200%20-65%20204%20-21%20338%2074%20270%20190%20394%20208%20637%2096%20683%20-317%201699%20-215%202380%20240%20611%20408%201090%201124%201216%201821%2027%20146%2033%20507%2011%20609%20-123%20557%20-463%20812%20-1214%20911%20-150%2020%20-639%2026%20-1063%2014z%20m980%20-145%20c690%20-113%201018%20-639%20875%20-1405%20-235%20-1264%20-1201%20-2132%20-2375%20-2133%20-351%20-1%20-533%2055%20-690%20212%20-166%20164%20-161%20185%20245%20966%20213%20410%20394%20765%20562%201106%20412%20835%20618%201152%20796%201222%20118%2047%20403%2062%20587%2032z%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body class="wide">
+<div id="progress"></div>
+<div class="topbar">
+  <div class="bar">
+    <a class="sig" href="../index.html#home"><svg class="logo" viewBox="0 0 460 381" aria-hidden="true"><g transform="translate(0,381) scale(0.1,-0.1)"><path d="M2305 3800 c-159 -5 -468 -14 -685 -19 -837 -22 -1142 -137 -1176 -441 -24 -218 246 -663 336 -555 10 13 6 22 -28 59 -166 180 -73 490 187 625 192 99 503 165 961 206 231 20 583 20 528 0 -120 -44 -259 -136 -318 -210 -16 -20 -136 -248 -268 -508 -358 -705 -1354 -2525 -1454 -2657 -77 -102 -193 -189 -287 -216 -86 -25 -101 -32 -101 -49 0 -65 204 -21 338 74 270 190 394 208 637 96 683 -317 1699 -215 2380 240 611 408 1090 1124 1216 1821 27 146 33 507 11 609 -123 557 -463 812 -1214 911 -150 20 -639 26 -1063 14z m980 -145 c690 -113 1018 -639 875 -1405 -235 -1264 -1201 -2132 -2375 -2133 -351 -1 -533 55 -690 212 -166 164 -161 185 245 966 213 410 394 765 562 1106 412 835 618 1152 796 1222 118 47 403 62 587 32z"/></g></svg><span class="sig-text">AlDana Al-Dosari<span>MSc Artificial Intelligence</span></span></a>
+    <nav><a href="../index.html#home">Home</a><a href="../index.html#about">About me</a><a href="../index.html#modules" aria-current="true">Modules</a></nav>
+  </div>
+</div>
+
+<div class="shell">
+
+  <div class="block slate mhead">
+    <a class="back" href="../module-03.html#artefacts">← Machine Learning</a>
+    <span class="status now">In progress</span>
+    <h1>Collaborative Discussion 2: AI Writers</h1>
+    <p class="sub">Units 8–10 — the benefits and risks of language-generating AI, from
+      administrative to creative writing.</p>
+  </div>
+
+  <div class="tabwrap">
+    <div class="tabs" role="tablist" aria-label="Discussion sections">
+      <button role="tab" data-panel="brief" aria-controls="brief" aria-selected="true">Task</button>
+      <button role="tab" data-panel="thread" aria-controls="thread" aria-selected="false">My posts</button>
+      <button role="tab" data-panel="reviews" aria-controls="reviews" aria-selected="false">Peer responses</button>
+      <button role="tab" data-panel="refs" aria-controls="refs" aria-selected="false">References</button>
+    </div>
+  </div>
+
+  <div class="tabpanel" id="brief" role="tabpanel">
+    <div class="reading">
+      <p class="lede reveal">
+        A cohort discussion of Hutson (2021) on language-generating AI: the benefits and
+        risks of AI writers at different levels of work, from administrative and
+        professional documents to creative writing.
+      </p>
+
+      <h3 class="sub-head">Components</h3>
+      <ul class="contrib">
+        <li><a href="#initial-post">Initial post</a> — respond to the question. Unit 8.</li>
+        <li><a href="#reviews">Peer responses</a> — respond to at least two peers' posts. Unit 9.</li>
+        <li><a href="#summary-post">Summary post</a> — drawing on the initial post, the
+          feedback received and the content of the three units. Unit 10, to follow.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tabpanel" id="thread" role="tabpanel" hidden>
+    <div class="reading">
+
+      <section class="sub-section" id="initial-post">
+        <h3>Initial post</h3>
+        <p class="when">Unit 8</p>
+
+        <div class="post mine">
+          <p>Hutson (2021) captures the central tension of AI writers. GPT-3 could produce text that readers struggled to tell apart from human writing, but it works by predicting plausible word sequences, not by understanding them. Bender et al. (2021) call such systems "stochastic parrots". I would argue that the risk of an AI writer depends less on the level of the task than on two factors: how costly the output is to verify, and how directly a reader acts on it.</p>
+          <p>At the administrative level, the benefits are measurable. In a controlled experiment, Noy and Zhang (2023) found that ChatGPT cut the time professionals spent on writing tasks by around 40% and improved quality ratings, with the largest gains among weaker writers. Memos, minutes and routine correspondence fit this pattern well. However, administrative text is often the text people act on. In my own work in a government training division, an AI-drafted circular with a wrong date or policy reference would still carry institutional authority. Language models produce errors confidently (Ji et al., 2023), so "low-level" writing can have high-level consequences unless a named person checks it.</p>
+          <p>Professional writing, such as the legal summaries and customer-service replies Hutson mentions, raises the verification cost further. A summary is only useful if the reader trusts it enough not to read the source, which is exactly where an unnoticed error does damage.</p>
+          <p>Creative writing sits at the other end. A factual slip in a poem harms no one, and AI can help writers generate and explore ideas. However, Doshi and Hauser (2024) found that AI-assisted stories were rated as more creative individually but were more similar to one another, which suggests a loss of collective diversity. The creative risk is therefore cultural rather than factual. Questions about authorship and about training on writers' work are also still unresolved.</p>
+          <p>Overall, AI writers seem most defensible where outputs are easy to check and humans remain accountable, and most dangerous where fluency is mistaken for reliability.</p>
+          <p class="cited">Cited: Bender et al. (2021); Doshi and Hauser (2024); Hutson (2021); Ji et al. (2023); Noy and Zhang (2023).</p>
+        </div>
+      </section>
+
+      <section class="sub-section" id="summary-post">
+        <h3>Summary post</h3>
+        <p class="when">Unit 10 · upcoming</p>
+        <p>To be added when the discussion closes at the end of Unit 10.</p>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="tabpanel" id="reviews" role="tabpanel" hidden>
+    <div class="reading">
+      <p class="reveal">Responses I wrote to peers in Unit 9.</p>
+
+      <article class="entry reveal" id="response-sm">
+        <div class="entry-head"><span class="call">Peer response 1</span><h3>S.M.</h3></div>
+        <p class="meta">Unit 9 · on actionable facts, verification and who is responsible</p>
+
+        <p class="small">Writing from logistics, their post followed AI writers from shipping
+          notices to legal research, a health-care chatbot and poetry. They argued that the
+          level of the task matters less than whether a text contains facts someone will act
+          on, and whether a named person checks it before use.</p>
+
+        <div class="post mine">
+          <p>Your claim that risk depends on whether a text has actionable facts and on who is responsible for verifying them is a good starting point to evaluate. To build on this I would like to ask which measures might have prevented the incidents you describe?</p>
+          <p>Reading the Nabla case from its original source changes what we should do with it. Hutson (2021) only mentions it briefly but Nabla’s own report says that the exchange took place while GPT-3 was being evaluated on healthcare tasks and they judged that model unsuitable for clinical use (Rousseau, Baudelaire and Riera, 2020). The safeguard then was pre-deployment evaluation. Red-teaming formalises this: testers try to get a model to produce harmful output before release (Ganguli et al., 2022). Any operational medical service would also need an independent filter that detects self-harm content and redirects users to crisis support.</p>
+          <p>Magesh et al. (2025) show that retrieval alone does not eliminate hallucination in legal tools — a stronger design would require each claim to cite its supporting passage and the system would automatically check whether each cited case exists and supports the summary (and flag any claim it cannot confirm).</p>
+          <p>In logistics, the most reliable approach is to keep the model away from numerical data altogether — dates, weights and reference numbers can be drawn directly into the template from the transport system instead and validated before the notice is sent.</p>
+          <p>Regulation covers creative work only partially. Article 50 of EU AI Act requires providers to mark generated content machine-readable but the duty to inform readers is mainly for text published on matters of public interest (European Parliament and Council of the European Union, 2024) which would exclude poetry anyway.</p>
+          <p>So what about disclosure? Should it depend on the type of text? Shipping notice has to be true, but poem’s value may depend on readers knowing who wrote it. Which one do you think more strongly warrants a label?</p>
+          <p class="cited">Cited: European Parliament and Council of the European Union (2024); Ganguli et al. (2022); Hutson (2021); Magesh et al. (2025); Rousseau, Baudelaire and Riera (2020).</p>
+        </div>
+      </article>
+
+      <article class="entry reveal" data-i="1" id="response-cg">
+        <div class="entry-head"><span class="call">Peer response 2</span><h3>C.G.</h3></div>
+        <p class="meta">Unit 9 · on stochastic parrots, bias and the limits of human review</p>
+
+        <p class="small">Their post summarised GPT-3's range and its risks, chiefly that it can
+          repeat the bias in its training data, and used GPT-3's poetry to show how far quality
+          depends on the prompt. They concluded that a human must review all output.</p>
+
+        <div class="post mine">
+          <p>Thank you C.G. for a clear summary of Hutson (2021). Brown and Branwen work well together as examples, because they suggest that output quality depends on the prompt as well as on the model.</p>
+          <p>Your account of "stochastic parrots" follows Hutson's description of models echoing what they hear, but the original paper adds something important. Bender et al. (2021, pp. 616–617) stress that language is combined by probability, without reference to meaning. Output can therefore be new and fluent, yet wrong, which is harder to detect than copied text.</p>
+          <p>This affects your conclusion. I agree that human review is necessary, but Hutson's own evidence suggests it may not be sufficient. He notes that bias can take the form of subtle associations that are hard to locate (pp. 24–25), and that researchers extracted personal contact details that GPT-2 had memorised (p. 25). A reviewer reading one output might not recognise either problem. Green (2022) raises a similar concern: his survey of 41 policies on government algorithms found that people are often unable to provide the oversight expected of them.</p>
+          <p>Review may therefore work best alongside earlier safeguards. Hutson (2021, p. 25) reports that limiting sensitive information in training data is considered the best defence against such leaks, and supports the call by Bender et al. (2021) for training data to be documented.</p>
+          <p>How would you decide which outputs need expert review, and who should be accountable when a reviewer misses an error?</p>
+          <p class="cited">Cited: Bender et al. (2021); Green (2022); Hutson (2021).</p>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="tabpanel" id="refs" role="tabpanel" hidden>
+    <div class="reading">
+      <p class="reveal">Sources cited across my posts, in UoEO Harvard format.</p>
+
+      <ul class="refs">
+        <li>Bender, E.M., Gebru, T., McMillan-Major, A. and Shmitchell, S. (2021) 'On the dangers of stochastic parrots: can language models be too big?', <i>Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency</i>, pp. 610–623. doi:10.1145/3442188.3445922.</li>
+        <li>Doshi, A.R. and Hauser, O.P. (2024) 'Generative AI enhances individual creativity but reduces the collective diversity of novel content', <i>Science Advances</i>, 10(28), eadn5290. doi:10.1126/sciadv.adn5290.</li>
+        <li>European Parliament and Council of the European Union (2024) 'Regulation (EU) 2024/1689 of 13 June 2024 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act)', <i>Official Journal of the European Union</i>, L, 12 July. Available at: https://eur-lex.europa.eu/eli/reg/2024/1689/oj.</li>
+        <li>Ganguli, D. et al. (2022) 'Red teaming language models to reduce harms: methods, scaling behaviors, and lessons learned', <i>arXiv preprint</i>, arXiv:2209.07858. doi:10.48550/arXiv.2209.07858.</li>
+        <li>Green, B. (2022) 'The flaws of policies requiring human oversight of government algorithms', <i>Computer Law &amp; Security Review</i>, 45, 105681. doi:10.1016/j.clsr.2022.105681.</li>
+        <li>Hutson, M. (2021) 'Robo-writers: the rise and risks of language-generating AI', <i>Nature</i>, 591(7848), pp. 22–25. doi:10.1038/d41586-021-00530-0.</li>
+        <li>Ji, Z. et al. (2023) 'Survey of hallucination in natural language generation', <i>ACM Computing Surveys</i>, 55(12), article 248. doi:10.1145/3571730.</li>
+        <li>Magesh, V., Surani, F., Dahl, M., Suzgun, M., Manning, C.D. and Ho, D.E. (2025) 'Hallucination-free? Assessing the reliability of leading AI legal research tools', <i>Journal of Empirical Legal Studies</i>, 22(2), pp. 216–242. doi:10.1111/jels.12413.</li>
+        <li>Noy, S. and Zhang, W. (2023) 'Experimental evidence on the productivity effects of generative artificial intelligence', <i>Science</i>, 381(6654), pp. 187–192. doi:10.1126/science.adh2586.</li>
+        <li>Rousseau, A.-L., Baudelaire, C. and Riera, K. (2020) <i>Doctor GPT-3: hype or reality?</i> Nabla, 27 October. Available at: https://www.nabla.com/blog/gpt-3 [Accessed 20 December 2026].</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pager"><a href="../module-03.html#artefacts">← Machine Learning</a><a href="../index.html#modules">All modules →</a></div>
+</div>
+
+<div class="shell">
+  <div class="colophon">
+    <div class="row">
+      <a href="mailto:daldosarii@gmail.com" aria-label="Email AlDana" title="daldosarii@gmail.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 7l9 6.5L21 7"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/aldanamaldosari/" target="_blank" rel="noopener"
+         aria-label="LinkedIn profile" title="linkedin.com/in/aldanamaldosari">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7.5 10.5v6.2M7.5 7.6v.1M11.6 16.7v-6.2M11.6 13.2c0-1.6.9-2.6 2.3-2.6s2.4.9 2.4 2.7v3.4"/></svg>
+      </a>
+      <span aria-label="CV — to add" title="CV — to add">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.8h7.5L19 8.3v12.9H6z"/><path d="M13.3 3v5.5H19M9 12.5h6M9 16h4.5"/></svg>
+      </span>
+    </div>
+    <p class="set">
+      MSc Artificial Intelligence, University of Essex.<br>
+      Last revised December 2026.
+    </p>
+    <p class="copy">© 2026 AlDana Al-Dosari. All rights reserved.</p>
+  </div>
+</div>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
